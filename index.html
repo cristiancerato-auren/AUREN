@@ -111,6 +111,18 @@ footer{background:#EEEAE2}
   border-bottom: 0 !important;
   box-shadow: none !important;
 }
+
+/* Newsletter form: accessible, balanced layout */
+.newsletter-form{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:14px 16px;align-items:center}
+.newsletter-form>input[type="email"]{grid-column:1/-1;width:100%;height:52px;min-width:0;box-sizing:border-box;flex:none;padding:0 16px;background:#FBF6EF;color:#30241D;border:1px solid #CDB6A0;font:inherit}
+.newsletter-form .newsletter-consent{grid-column:1/-1;display:flex;align-items:flex-start;gap:10px;margin:0;color:#665448;font-size:13px;line-height:1.55;max-width:100%;cursor:pointer}
+.newsletter-form .newsletter-consent input[type="checkbox"]{appearance:auto;-webkit-appearance:checkbox;display:block;flex:0 0 17px;width:17px!important;height:17px!important;min-width:17px;padding:0;margin:2px 0 0;accent-color:#30241D;cursor:pointer}
+.newsletter-form .newsletter-consent span{display:block;color:#665448}
+.newsletter-form .newsletter-consent a{color:#30241D;text-decoration:underline;text-underline-offset:3px}
+.newsletter-form button{grid-column:2;justify-self:end;min-height:48px;padding:0 24px;background:#30241D;border:1px solid #30241D;color:#FBF6EF;font-size:12px;letter-spacing:.08em}
+.newsletter-note{color:#76583F!important}
+@media(max-width:520px){.newsletter-form{grid-template-columns:1fr}.newsletter-form>input[type="email"],.newsletter-form .newsletter-consent,.newsletter-form button{grid-column:1}.newsletter-form button{justify-self:stretch;width:100%}}
+
 </style>
 <style>
 
@@ -206,7 +218,7 @@ footer{background:#E7D7C6}
   </div>
   <div class="newsletter">
     <div><div class="eyebrow">THE AUREN LETTER</div><h2>Good spaces.<br>Good ideas.</h2><p>Una lettera periodica con storie, ispirazioni e novità selezionate dal mondo dell'immobiliare, del design, della fotografia e dell'arte.</p></div>
-    <div><form class="newsletter-form" id="newsletterForm"><input id="newsletterEmail" type="email" placeholder="La tua email" aria-label="La tua email" autocomplete="email" aria-describedby="newsletterConsentText" required><label style="display:flex;align-items:flex-start;gap:9px;grid-column:1/-1;font-size:12px;line-height:1.5;color:var(--paper)"><input id="newsletterConsent" type="checkbox" required style="margin:3px 0 0;accent-color:var(--accent)"><span id="newsletterConsentText">Acconsento a ricevere la newsletter AUREN e dichiaro di aver letto l’informativa privacy: <a href="privacy.html" style="text-decoration:underline;color:inherit">leggi l’informativa</a>.</span></label><button type="submit">ISCRIVIMI ↗</button></form><p class="newsletter-note">Potrai annullare l’iscrizione in qualsiasi momento.</p></div>
+    <div><form class="newsletter-form" id="newsletterForm"><input id="newsletterEmail" type="email" placeholder="La tua email" aria-label="La tua email" autocomplete="email" aria-describedby="newsletterConsentText" required><label class="newsletter-consent" for="newsletterConsent"><input id="newsletterConsent" type="checkbox" required><span id="newsletterConsentText">Acconsento a ricevere la newsletter AUREN e dichiaro di aver letto l’informativa privacy: <a href="privacy.html" style="text-decoration:underline;color:inherit">leggi l’informativa</a>.</span></label><button type="submit">ISCRIVIMI ↗</button></form><p class="newsletter-note">Potrai annullare l’iscrizione in qualsiasi momento.</p></div>
   </div>
 </section>
 
