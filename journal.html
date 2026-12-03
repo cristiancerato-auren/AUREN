@@ -73,6 +73,38 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;display:flex;justify
 @media(max-width:520px){.flipbook{height:440px}.book-page-content{padding:15px}.book-page h3{font-size:22px;margin:14px 0 10px}.book-page p{font-size:12px;line-height:1.55}.book-cover-page,.book-left-cover{padding:17px}.book-cover-page .cover-name{font-size:43px}.book-left-cover p{font-size:19px}.book-turn-hint{font-size:8px;right:8px;bottom:8px}.book-controls button{padding:9px 10px;font-size:10px}.book-count{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.flipbook,.book-page{transition:none!important}}
 
+
+/* Rifinitura editoriale e animazione realistica della sfogliatura */
+.book-stage{position:relative;overflow:hidden;padding:34px 26px 36px;background:radial-gradient(ellipse at 50% 42%,#f8f0e5 0%,#eadbca 58%,#d4bda5 100%);border:1px solid #c9ad91;box-shadow:inset 0 0 0 7px #f4e9dc,inset 0 0 0 8px #d9c4ae,0 20px 48px #3823161c}
+.flipbook{border-radius:2px;box-shadow:0 22px 36px #2c1b1230;isolation:isolate}
+.flipbook:before{content:"";position:absolute;z-index:4;top:0;bottom:0;left:calc(50% - 1px);width:2px;background:linear-gradient(90deg,#9b8068aa,#fff9ef,#8c7059aa);box-shadow:-7px 0 13px #2b1b1620,7px 0 13px #2b1b1618;pointer-events:none}
+.book-page{background-color:#fbf5ec}
+.book-page.left{background:linear-gradient(90deg,#e4d7c8 0,#f8f1e8 5%,#fffaf3 100%);box-shadow:inset -12px 0 18px #3c28100b}
+.book-page.right{background:linear-gradient(270deg,#e4d7c8 0,#f8f1e8 5%,#fffaf3 100%);box-shadow:inset 12px 0 18px #3c28100b;cursor:pointer}
+.book-page.right:after{width:34px;background:linear-gradient(90deg,transparent,#8e6e5120)}
+.book-page-content{background:linear-gradient(135deg,#fffaf3,#f8f0e6)}
+.book-page h3{color:#302219;text-wrap:balance}
+.book-page p{color:#6e5d50}
+.book-image{border:1px solid #dfcfbd;box-shadow:0 7px 18px #3b281312}
+.book-cover-page{position:relative}
+.book-cover-page:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120b0750,transparent 30%,#fff0 75%,#140d0928);pointer-events:none}
+.book-cover-page>*{position:relative;z-index:1}
+.book-left-cover{background:radial-gradient(ellipse at 70% 20%,#513827,#2b1c13 72%);box-shadow:inset -18px 0 25px #10090535}
+.book-turn-hint{background:#fffaf2e8;border:1px solid #dfcbb5;color:#765b45;box-shadow:0 4px 12px #29180f12}
+.book-controls button{border-color:#9c785b;color:#3b291e;background:#f8f0e7}
+.book-controls button:hover:not(:disabled){background:#342319;border-color:#342319;color:#fff8ef}
+.book-count{color:#806b59}
+.turn-sheet{position:absolute;top:0;bottom:0;width:50%;z-index:8;transform-style:preserve-3d;pointer-events:none;will-change:transform}
+.turn-sheet.forward{right:0;transform-origin:left center}
+.turn-sheet.backward{left:0;transform-origin:right center}
+.turn-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fffaf3;box-shadow:0 0 0 1px #ddcbb8}
+.turn-face.back{transform:rotateY(180deg)}
+.turn-sheet.forward .turn-face.front{box-shadow:inset 15px 0 22px #24170f16}
+.turn-sheet.forward .turn-face.back{box-shadow:inset -16px 0 25px #24170f18}
+.turn-sheet.backward .turn-face.front{box-shadow:inset -15px 0 22px #24170f16}
+.turn-sheet.backward .turn-face.back{box-shadow:inset 16px 0 25px #24170f18}
+@media(max-width:760px){.book-stage{padding:18px 10px 22px}.flipbook{box-shadow:0 12px 24px #2c1b1228}.flipbook:before{width:1px}}
+
 </style>
 </head>
 <body>
@@ -165,7 +197,33 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;display:flex;justify
   prev.disabled=index===0;next.disabled=index===pages.length;
   book.setAttribute('aria-label',index===0?'Copertina AUREN Journal. Tocca per aprire.':'AUREN Journal, apertura '+index+' di '+pages.length+'. Tocca a destra per avanzare o a sinistra per tornare.');
  }
- function turn(dir){if(locked)return;const target=Math.max(0,Math.min(pages.length,index+dir));if(target===index)return;locked=true;book.animate([{transform:'rotateY(0deg) scale(1)'},{transform:dir>0?'rotateY(-5deg) scale(.995)':'rotateY(5deg) scale(.995)'},{transform:'rotateY(0deg) scale(1)'}],{duration:420,easing:'ease-in-out'});setTimeout(()=>{index=target;render();locked=false;},210);}
+ function turn(dir){
+  if(locked)return;
+  const target=Math.max(0,Math.min(pages.length,index+dir));
+  if(target===index)return;
+  locked=true;
+  const sheet=document.createElement('div');
+  sheet.className='turn-sheet '+(dir>0?'forward':'backward');
+  const front=document.createElement('div');front.className='turn-face front';
+  const back=document.createElement('div');back.className='turn-face back';
+  if(dir>0){
+    front.innerHTML=right.innerHTML;
+    const nextPair=pages[target-1];
+    back.innerHTML=pageMarkup(nextPair.left,(target-1)*2+1);
+  }else{
+    front.innerHTML=left.innerHTML;
+    if(target===0)back.innerHTML='<div class="book-cover-page"><small>AUREN PRESENTA · IL MAGAZINE</small><div class="cover-name">AUREN<br><em>Journal</em></div><div class="cover-bottom">REAL ESTATE / DESIGN / INVESTMENT<br>TRAVEL / ARTE / LIFESTYLE</div></div>';
+    else {const previousPair=pages[target-1];back.innerHTML=pageMarkup(previousPair.right,(target-1)*2+2);}
+  }
+  sheet.append(front,back);book.appendChild(sheet);
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const from=dir>0?0:0,to=dir>0?-180:180;
+  const animation=sheet.animate(
+    [{transform:'rotateY('+from+'deg)',filter:'brightness(1)'},{transform:'rotateY('+(to*.48)+'deg)',filter:'brightness(.82)'},{transform:'rotateY('+to+'deg)',filter:'brightness(1)'}],
+    {duration:reduceMotion?1:900,easing:'cubic-bezier(.22,.72,.18,1)',fill:'forwards'}
+  );
+  animation.onfinish=()=>{index=target;render();sheet.remove();locked=false;};
+ }
  prev.addEventListener('click',()=>turn(-1));next.addEventListener('click',()=>turn(1));
  book.addEventListener('click',e=>{if(e.target.closest('button'))return;const r=book.getBoundingClientRect();turn(e.clientX<r.left+r.width/2?-1:1);});
  book.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();turn(1)}if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}});
