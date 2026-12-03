@@ -143,6 +143,15 @@ footer{background:#EEEAE2}
 .properties-home-search{margin:0 0 18px;display:grid;grid-template-columns:1.2fr .85fr 1fr .8fr auto;gap:12px;padding:20px;border:1px solid var(--line);background:rgba(255,255,255,.32)}
 .properties-home-search .field input,.properties-home-search .field select{min-width:0;width:100%}
 .properties-home-filters{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 24px}
+.properties-inspiration{margin:0 0 26px}
+.properties-inspiration-title{font:400 27px/1.1 var(--serif);margin:0 0 14px}
+.properties-inspiration-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.properties-inspiration-card{position:relative;display:block;min-width:0;height:205px;overflow:hidden;background:#e4d1be}
+.properties-inspiration-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.properties-inspiration-card:hover img{transform:scale(1.035)}
+.properties-inspiration-card span{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;color:#fff;font-size:12px;font-weight:650;letter-spacing:.04em;background:linear-gradient(transparent,rgba(20,14,10,.72))}
+@media(max-width:850px){.properties-inspiration-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.properties-inspiration-grid{grid-template-columns:1fr 1fr;gap:8px}.properties-inspiration-card{height:145px}.properties-inspiration-title{font-size:23px}}
 @media(max-width:850px){.properties-home-search{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.properties-home-search{grid-template-columns:1fr;padding:14px}.properties-home-heading{display:block}}
 </style>
@@ -229,6 +238,15 @@ footer{background:#E7D7C6}
   <div class="filters properties-home-filters" id="quickFilters">
     <button class="chip active" type="button" data-filter="all">Tutte</button><button class="chip" type="button" data-filter="sale">In vendita</button><button class="chip" type="button" data-filter="rent">In affitto</button><button class="chip" type="button" data-filter="private">Da privati</button><button class="chip" type="button" data-filter="agency">Da agenzie</button><button class="chip" type="button" data-filter="investment">Da investimento</button><button class="chip" type="button" data-filter="holiday">Case vacanza</button><button class="chip" type="button" data-filter="newbuild">Nuove costruzioni</button><button class="chip" type="button" data-filter="luxury">Immobili di lusso</button>
   </div>
+  <section class="properties-inspiration" aria-label="Ispirazioni immobiliari">
+    <h3 class="properties-inspiration-title">Lasciati ispirare</h3>
+    <div class="properties-inspiration-grid">
+      <a class="properties-inspiration-card" href="properties.html"><img loading="lazy" src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=85" alt="Chalet alpino in legno e pietra"><span>Chalet alpini</span></a>
+      <a class="properties-inspiration-card" href="properties.html"><img loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85" alt="Villa in pietra immersa nel verde"><span>Ville mediterranee</span></a>
+      <a class="properties-inspiration-card" href="properties.html"><img loading="lazy" src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=85" alt="Residenza contemporanea con giardino"><span>Residenze contemporanee</span></a>
+      <a class="properties-inspiration-card" href="properties.html"><img loading="lazy" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85" alt="Villa moderna con piscina"><span>Ville con piscina</span></a>
+    </div>
+  </section>
   <div class="listings" id="listingGrid"></div>
 </section>
 <section class="wrap offer-grid" id="living-info"><div><div class="section-brand">AUREN / LIVING</div><h2>Il design, da vivere.</h2><p>Un punto di riferimento per arredare con intenzione: collezioni AUREN e brand selezionati, con un’esperienza d’acquisto semplice e curata.</p><a class="btn" href="living.html">Richiedi informazioni sul catalogo ↗</a></div><div class="offer-image living-image" role="img" aria-label="Soggiorno contemporaneo con arredi in legno e tonalità avorio"></div></section>
