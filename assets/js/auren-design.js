@@ -7,6 +7,7 @@
   const DEFAULTS = {
     colors: { ink: '#30241D', paper: '#F2E8DC', accent: '#9B765A', white: '#FFFAF3' },
     font: 'Georgia, "Times New Roman", serif',
+    texture: 'none',
     heroTitle: 'Quattro mondi. Un’unica visione.',
     heroSubtitle: 'AUREN riunisce immobiliare, arredamento, servizi creativi e ispirazione in un unico universo. Esplora i quattro mondi e scegli ciò di cui hai bisogno.',
     sectionOrder: ['hero','divisions','explore','living-info','services','studio-info','how','sell','journal'],
@@ -28,6 +29,8 @@
     root.style.setProperty('--paper', safeColor(c.colors?.paper, DEFAULTS.colors.paper));
     root.style.setProperty('--accent', safeColor(c.colors?.accent, DEFAULTS.colors.accent));
     root.style.setProperty('--white', safeColor(c.colors?.white, DEFAULTS.colors.white));
+    const texture = c.texture === 'marble' ? 'radial-gradient(ellipse at 18% 20%, #ffffff88, transparent 42%), radial-gradient(ellipse at 80% 75%, #c9b8a566, transparent 48%)' : c.texture === 'linen' ? 'repeating-linear-gradient(0deg, #8b735008 0px, #8b735008 1px, transparent 1px, transparent 5px), repeating-linear-gradient(90deg, #8b735008 0px, #8b735008 1px, transparent 1px, transparent 5px)' : 'none';
+    document.body.style.backgroundImage = texture;
     if (['Georgia, "Times New Roman", serif','Arial, Helvetica, sans-serif','"Times New Roman", serif','system-ui, sans-serif'].includes(c.font)) {
       root.style.setProperty('--serif', c.font);
       document.body.style.fontFamily = c.font;
@@ -62,9 +65,9 @@
   }
   async function load() {
     if (!db) return;
-    const { data, error } = await db.from('site_settings').select('setting_value').eq('setting_key','homepage').maybeSingle();
+    const { data, error } = await db.from('site_content').select('payload').eq('content_key','homepage-design').eq('is_published',true).maybeSingle();
     if (error) { console.warn('AUREN design settings unavailable:', error.message); return; }
-    if (data?.setting_value) apply(data.setting_value);
+    if (data?.payload) apply(data.payload);
   }
   window.AURENDesign = { defaults: DEFAULTS, labels: SECTION_LABELS, apply, load };
   load();
