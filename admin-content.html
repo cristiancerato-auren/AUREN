@@ -49,7 +49,7 @@
 const db=window.supabase.createClient('https://upcgbbwwghaazsqfbwri.supabase.co','sb_publishable_SrxxuVdqu0TqBEhkfxIO1Q_Xdi834aQ');
 const $=id=>document.getElementById(id),status=t=>$('status').textContent=t;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let user=null,filter='';
+let user=null,filter=new URLSearchParams(location.search).get('section')||'';
 $('logout').onclick=async()=>{await db.auth.signOut();location.href='account.html'};
 $('reset').onclick=resetForm;
 document.querySelectorAll('[data-filter]').forEach(a=>a.addEventListener('click',()=>{filter=a.dataset.filter;loadRecords()}));
