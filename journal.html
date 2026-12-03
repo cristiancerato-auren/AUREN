@@ -195,6 +195,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;display:flex;justify
 <article class="article"><div class="photo five" role="img" aria-label="Soggiorno luminoso"></div><div class="body"><div class="tag">Living · 4 min</div><h2>Una casa pensata intorno alle persone</h2><p>Funzionalità e atmosfera non sono opposti: un progetto riuscito tiene insieme esigenze quotidiane e sensazioni.</p><a class="read" href="index.html#living">Scopri Living ↗</a></div></article>
 <article class="article"><div class="photo six" role="img" aria-label="Interno elegante con luce naturale"></div><div class="body"><div class="tag">Design · 5 min</div><h2>Il lusso della semplicità</h2><p>Meno rumore visivo, più attenzione ai dettagli: un approccio essenziale che lascia spazio alla qualità.</p><a class="read" href="index.html#studio">Scopri Studio ↗</a></div></article>
 </section>
+<section id="journalArticles" class="content-wrap" aria-labelledby="journalArticlesTitle" style="padding:10px 0 42px">
+<div class="section-intro"><div><div class="eyebrow" style="color:var(--brown)">DALLA REDAZIONE AUREN</div><h2 id="journalArticlesTitle">Gli ultimi approfondimenti.</h2></div><p>Analisi, guide e storie pubblicate dalla redazione AUREN.</p></div>
+<div id="journalCmsList" class="grid" aria-live="polite"><p class="muted">Caricamento degli articoli…</p></div>
+</section>
 <section class="newsletter" aria-labelledby="newsletterTitle" style="background:#e9ddd0;padding:34px;margin:10px 0 60px">
 <div class="eyebrow">THE AUREN LETTER</div><h2 id="newsletterTitle" style="font:400 34px Georgia,serif;margin:8px 0">Una lettera, nuove prospettive.</h2>
 <p style="color:var(--muted);max-width:560px">Ricevi occasionalmente storie, luoghi e idee dal mondo AUREN. Potrai annullare l'iscrizione in qualsiasi momento.</p>
@@ -289,4 +293,19 @@ form.addEventListener('submit',async event=>{
 })();
 </script>
 <script src="assets/js/auren-assistant.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
+<script>
+(()=> {
+ const root=document.getElementById('journalCmsList');
+ if(!root||!window.supabase)return;
+ const db=window.supabase.createClient('https://upcgbbwwghaazsqfbwri.supabase.co','sb_publishable_SrxxuVdqu0TqBEhkfxIO1Q_Xdi834aQ');
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ (async()=>{
+  const {data,error}=await db.from('site_content').select('content_key,payload,updated_at').eq('section','journal').eq('is_published',true).neq('content_type','design').order('sort_order').order('updated_at',{ascending:false}).limit(24);
+  if(error){root.innerHTML='<p class="muted">Gli articoli della redazione non sono al momento disponibili.</p>';console.warn('AUREN Journal CMS:',error.message);return;}
+  if(!data?.length){root.innerHTML='<p class="muted">I primi approfondimenti AUREN saranno pubblicati qui. Le bozze si gestiscono dall’area amministrativa.</p>';return;}
+  root.innerHTML=data.map((r,i)=>{const p=r.payload||{};const title=esc(p.title||r.content_key);const image=String(p.image_url||'');const safeImage=/^https:\/\//i.test(image)?esc(image):'';return '<article class="article"><div class="photo" '+(safeImage?'style="background-image:url(&quot;'+safeImage+'&quot;)"':'')+' role="img" aria-label="'+title+'"></div><div class="body"><div class="tag">'+esc(p.subtitle||'AUREN JOURNAL')+'</div><h2>'+title+'</h2><p>'+esc(p.body||'')+'</p></div></article>'}).join('');
+ })();
+})();
+</script>
 </body></html>
