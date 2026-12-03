@@ -105,6 +105,42 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;display:flex;justify
 .turn-sheet.backward .turn-face.back{box-shadow:inset 16px 0 25px #24170f18}
 @media(max-width:760px){.book-stage{padding:18px 10px 22px}.flipbook{box-shadow:0 12px 24px #2c1b1228}.flipbook:before{width:1px}}
 
+
+/* Impaginazione rifinita: pagine complete, immagini contenute e nessuna istruzione sovrapposta */
+.book-stage{padding:42px 34px 34px;background:radial-gradient(ellipse at 50% 35%,#fbf5ec 0%,#eee1d2 58%,#d8c2aa 100%);border:1px solid #c8ad91;box-shadow:inset 0 0 0 7px #f7eee3,inset 0 0 0 8px #d8c1a8,0 22px 55px #38231620}
+.flipbook{width:min(1120px,100%);height:610px;background:#fbf5ec;border:1px solid #cdb79f;box-shadow:0 22px 42px #2c1b1238;overflow:hidden}
+.book-page{height:100%;min-height:0;background:#fbf5ec}
+.book-page.left{background:linear-gradient(90deg,#e8dccf 0,#fbf5ec 5%,#fbf5ec 100%)}
+.book-page.right{background:linear-gradient(270deg,#e8dccf 0,#fbf5ec 5%,#fbf5ec 100%)}
+.book-page-content{height:100%;width:100%;min-height:0;padding:42px 38px 28px;background:linear-gradient(135deg,#fffaf3 0%,#f7efe5 100%);display:flex;flex-direction:column;overflow:hidden}
+.book-page h3{font-size:clamp(29px,2.7vw,39px);line-height:1.08;margin:18px 0 13px;max-width:100%}
+.book-page p{font-size:clamp(14px,1.15vw,16px);line-height:1.55;margin:0 0 16px;max-width:100%}
+.book-image{flex:0 0 170px;height:170px;min-height:0;width:100%;margin-top:auto;background-size:cover;background-position:center;border:1px solid #d8c5b0;box-shadow:0 8px 18px #3b281318}
+.book-page-number{flex:0 0 auto;margin-top:14px;padding-top:10px;border-top:1px solid #dfcfbd;color:#8a735e}
+.book-left-cover{height:100%;padding:48px 42px;background:radial-gradient(ellipse at 65% 20%,#513827,#2b1c13 72%);box-shadow:inset -18px 0 25px #10090535}
+.book-cover-page{height:100%;padding:48px 42px}
+.book-turn-hint{display:none!important}
+.turn-face{background:#fbf5ec}
+.book-controls{margin-top:22px}
+.book-count{font-size:11px;letter-spacing:1.7px}
+.book-controls button{padding:12px 19px;background:#f8f0e7}
+@media(max-width:760px){
+ .book-stage{padding:20px 12px 22px}
+ .flipbook{height:520px}
+ .book-page-content{padding:25px 20px 18px}
+ .book-page h3{font-size:25px;margin:14px 0 10px}
+ .book-page p{font-size:12px;line-height:1.45}
+ .book-image{flex-basis:125px;height:125px}
+ .book-left-cover,.book-cover-page{padding:25px 20px}
+}
+@media(max-width:520px){
+ .flipbook{height:460px}
+ .book-page-content{padding:18px 14px 14px}
+ .book-page h3{font-size:20px}
+ .book-page p{font-size:11px}
+ .book-image{flex-basis:100px;height:100px}
+}
+
 </style>
 </head>
 <body>
@@ -126,14 +162,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;display:flex;justify
     <p>Mercati immobiliari, ristrutturazioni, design, investimenti e luoghi da scoprire. Idee e strumenti per scegliere con maggiore consapevolezza.</p>
   </div>
   <div class="book-stage">
-    <div class="flipbook" id="aurenFlipbook" aria-label="Rivista AUREN Journal. Tocca la pagina destra per andare avanti e quella sinistra per tornare indietro.">
+    <div class="flipbook" id="aurenFlipbook" aria-label="Rivista AUREN Journal interattiva">
       <article class="book-page left" id="bookLeft" aria-live="polite">
         <div class="book-left-cover" id="bookLeftContent"><div class="brand-mark">AUREN</div><p>Idee, luoghi e prospettive per comprendere il mondo in cui viviamo.</p><small>REAL ESTATE · DESIGN · CULTURE</small></div>
       </article>
       <article class="book-page right" id="bookRight" role="button" tabindex="0" aria-label="Gira pagina, vai avanti">
         <div class="book-cover-page" id="bookRightContent"><small>AUREN PRESENTA · IL MAGAZINE</small><div class="cover-name">AUREN<br><em>Journal</em></div><div class="cover-bottom">REAL ESTATE / DESIGN / INVESTMENT<br>TRAVEL / ARTE / LIFESTYLE</div></div>
       </article>
-      <div class="book-turn-hint" id="bookHint">TOCCA LA PAGINA PER SFOGLIARE →</div>
     </div>
     <div class="book-controls">
       <button type="button" id="bookPrev" aria-label="Torna alla pagina precedente">← Indietro</button>
@@ -192,8 +227,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;display:flex;justify
  const pageMarkup=(data,n)=>data.cover?'<div class="book-cover-page"><small>AUREN PRESENTA · IL MAGAZINE</small><div class="cover-name">AUREN<br><em>Journal</em></div><div class="cover-bottom">REAL ESTATE / DESIGN / INVESTMENT<br>TRAVEL / ARTE / LIFESTYLE</div></div>':`<div class="book-page-content"><div class="book-kicker">${data.k}</div><h3>${data.t}</h3><p>${data.p}</p><div class="book-image ${data.img}" role="img" aria-label="${data.k}"></div><div class="book-page-number">AUREN JOURNAL　·　${String(n).padStart(2,'0')}</div></div>`;
  const leftCover='<div class="book-left-cover"><div class="brand-mark">AUREN</div><p>Idee, luoghi e prospettive per comprendere il mondo in cui viviamo.</p><small>REAL ESTATE · DESIGN · CULTURE</small></div>';
  function render(){
-  if(index===0){left.innerHTML=leftCover;right.innerHTML=pageMarkup({cover:true},1);count.textContent='COPERTINA · 01 / 04';hint.textContent='TOCCA LA COPERTINA PER APRIRE →';}
-  else {const p=pages[index-1];left.innerHTML=pageMarkup(p.left,(index-1)*2+1);right.innerHTML=pageMarkup(p.right,(index-1)*2+2);count.textContent='PAGINE '+String((index-1)*2+1).padStart(2,'0')+'–'+String((index-1)*2+2).padStart(2,'0')+' / 06';hint.textContent='TOCCA A DESTRA PER AVANZARE ←';}
+  if(index===0){left.innerHTML=leftCover;right.innerHTML=pageMarkup({cover:true},1);count.textContent='COPERTINA · 01 / 04';}
+  else {const p=pages[index-1];left.innerHTML=pageMarkup(p.left,(index-1)*2+1);right.innerHTML=pageMarkup(p.right,(index-1)*2+2);count.textContent='PAGINE '+String((index-1)*2+1).padStart(2,'0')+'–'+String((index-1)*2+2).padStart(2,'0')+' / 06';}
   prev.disabled=index===0;next.disabled=index===pages.length;
   book.setAttribute('aria-label',index===0?'Copertina AUREN Journal. Tocca per aprire.':'AUREN Journal, apertura '+index+' di '+pages.length+'. Tocca a destra per avanzare o a sinistra per tornare.');
  }
