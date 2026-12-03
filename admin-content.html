@@ -11,7 +11,7 @@
 <header><strong>AUREN / BACK OFFICE</strong><div><a href="admin.html">Dashboard</a> &nbsp; <button class="secondary" id="logout">Esci</button></div></header>
 <main>
 <h1 style="font:40px Georgia,serif;font-weight:400;margin-bottom:4px">Gestione contenuti</h1>
-<p class="muted">Un unico archivio per testi, immagini e contenuti delle quattro aree AUREN. Le modifiche salvate qui potranno essere collegate alle pagine pubbliche.</p>
+<p class="muted">Un unico archivio per testi, immagini e contenuti delle quattro aree AUREN. Gli articoli Journal pubblicati compaiono nella rivista; homepage e pagine usano gli strumenti dedicati quando disponibili.</p>
 <p id="status" class="status" role="status">Verifica dell'accesso…</p>
 <section id="app" class="hidden">
 <div class="layout">
@@ -26,6 +26,7 @@
 <form id="contentForm" class="grid">
 <input type="hidden" id="recordId">
 <label class="field">Area<select id="section"><option value="home">Homepage</option><option value="properties">Properties</option><option value="living">Living</option><option value="studio">Studio</option><option value="journal">Journal</option><option value="global">Identità AUREN</option></select></label>
+<label class="field">Tipo contenuto<select id="contentType"><option value="block">Blocco contenuto</option><option value="article">Articolo Journal</option><option value="notice">Novità / comunicazione</option></select></label>
 <label class="field">Chiave univoca<input id="contentKey" required maxlength="120" placeholder="es. journal-editoriale-01"></label>
 <label class="field wide">Titolo<input id="title" maxlength="180"></label>
 <label class="field wide">Sottotitolo / categoria<input id="subtitle" maxlength="240"></label>
@@ -52,7 +53,7 @@ let user=null,filter='';
 $('logout').onclick=async()=>{await db.auth.signOut();location.href='account.html'};
 $('reset').onclick=resetForm;
 document.querySelectorAll('[data-filter]').forEach(a=>a.addEventListener('click',()=>{filter=a.dataset.filter;loadRecords()}));
-function resetForm(){ $('contentForm').reset();$('recordId').value='';$('sortOrder').value='0';$('published').checked=true;$('formTitle').textContent='Nuovo contenuto';$('imageFile').value='';$('imageUrl').value='';}
+function resetForm(){ $('contentForm').reset();$('recordId').value='';$('sortOrder').value='0';$('contentType').value='block';$('published').checked=true;$('formTitle').textContent='Nuovo contenuto';$('imageFile').value='';$('imageUrl').value='';}
 async function imageUpload(file,key){
  if(!file)return null;
  if(!['image/jpeg','image/png','image/webp','image/avif'].includes(file.type))throw new Error('Formato immagine non supportato.');
@@ -74,7 +75,7 @@ async function loadRecords(){
  root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editRecord(data.find(r=>r.id===b.dataset.edit)));
  root.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteRecord(b.dataset.delete));
 }
-function editRecord(r){const p=r.payload||{};$('recordId').value=r.id;$('section').value=r.section;$('contentKey').value=r.content_key;$('title').value=p.title||'';$('subtitle').value=p.subtitle||'';$('body').value=p.body||'';$('imageUrl').value=p.image_url||'';$('linkLabel').value=p.link_label||'';$('linkUrl').value=p.link_url||'';$('sortOrder').value=r.sort_order||0;$('published').checked=r.is_published;$('formTitle').textContent='Modifica contenuto';window.scrollTo({top:0,behavior:'smooth'});}
+function editRecord(r){const p=r.payload||{};$('recordId').value=r.id;$('section').value=r.section;$('contentType').value=r.content_type||'block';$('contentKey').value=r.content_key;$('title').value=p.title||'';$('subtitle').value=p.subtitle||'';$('body').value=p.body||'';$('imageUrl').value=p.image_url||'';$('linkLabel').value=p.link_label||'';$('linkUrl').value=p.link_url||'';$('sortOrder').value=r.sort_order||0;$('published').checked=r.is_published;$('formTitle').textContent='Modifica contenuto';window.scrollTo({top:0,behavior:'smooth'});}
 async function deleteRecord(id){if(!confirm('Eliminare questo contenuto? L’operazione non si può annullare.'))return;const {error}=await db.from('site_content').delete().eq('id',id);if(error){status('Eliminazione non riuscita: '+error.message);return}status('Contenuto eliminato.');loadRecords();}
 $('contentForm').addEventListener('submit',async e=>{
  e.preventDefault();const button=$('save');button.disabled=true;status('Salvataggio in corso…');
@@ -85,7 +86,7 @@ $('contentForm').addEventListener('submit',async e=>{
   if(imageUrl&&!/^https:\/\//i.test(imageUrl))throw new Error('L’URL immagine deve iniziare con https://');
   if(file)imageUrl=await imageUpload(file,key);
   const payload={title:$('title').value.trim(),subtitle:$('subtitle').value.trim(),body:$('body').value.trim(),image_url:imageUrl||null,link_label:$('linkLabel').value.trim(),link_url:$('linkUrl').value.trim()};
-  const row={section:$('section').value,content_key:key,content_type:'block',payload,is_published:$('published').checked,sort_order:Number($('sortOrder').value)||0,updated_by:user.id,updated_at:new Date().toISOString()};
+  const row={section:$('section').value,content_key:key,content_type:$('contentType').value,payload,is_published:$('published').checked,sort_order:Number($('sortOrder').value)||0,updated_by:user.id,updated_at:new Date().toISOString()};
   const id=$('recordId').value;const {error}=id?await db.from('site_content').update(row).eq('id',id):await db.from('site_content').insert(row);
   if(error)throw error;status('Contenuto salvato nell’archivio AUREN.');resetForm();await loadRecords();
  }catch(err){console.error(err);status('Salvataggio non riuscito: '+(err.message||'errore sconosciuto'))}
