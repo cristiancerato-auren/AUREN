@@ -82,14 +82,8 @@
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     try {
-      let imageUrl = $('newImage').value.trim() || null;
+      const imageUrl = $('newImage').value.trim() || null;
       const files = $('newFiles')?.files;
-      let uploadedImages = [];
-      if (files && files.length) {
-        if (!window.AURENStorage) throw new Error('Il servizio fotografie non è disponibile.');
-        uploadedImages = await window.AURENStorage.uploadPropertyImages(db, files);
-        if (uploadedImages.length) imageUrl = uploadedImages[0].publicUrl;
-      }
       const { data: property, error } = await db.from('properties').insert({
         owner_id: session.user.id,
         title: $('newTitle').value.trim(),
@@ -104,7 +98,16 @@
         image_url: imageUrl
       }).select('id').single();
       if (error) throw error;
-      if (property && uploadedImages.length) {
+      let uploadedImages = [];
+      if (files && files.length) {
+        if (!window.AURENStorage) throw new Error('Il servizio fotografie non è disponibile.');
+        uploadedImages = await window.AURENStorage.uploadPropertyImages(db, property.id, files);
+        if (uploadedImages.length) {
+          const { error: coverError } = await db.from('properties').update({ image_url: uploadedImages[0].publicUrl }).eq('id', property.id).eq('owner_id', session.user.id);
+          if (coverError) throw coverError;
+        }
+      }
+      if (uploadedImages.length) {
         const galleryRows = uploadedImages.map(image => ({
           property_id: property.id,
           owner_id: session.user.id,
@@ -112,7 +115,7 @@
           storage_path: image.path
         }));
         const { error: galleryError } = await db.from('property_images').insert(galleryRows);
-        if (galleryError) console.warn('AUREN gallery metadata:', galleryError.message);
+        if (galleryError) throw galleryError;
       }
       form.reset();
       $('listingModal')?.classList.remove('open');
