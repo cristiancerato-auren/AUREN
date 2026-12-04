@@ -1,26 +1,44 @@
 <!doctype html>
 <html lang="it">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4efe7"><title>Admin | AUREN</title>
 <style>
 :root{--cream:#f4efe7;--paper:#fffdf9;--ink:#211b17;--brown:#76543d;--line:#ddd2c5;--muted:#746b63;--accent:#d9c2aa}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Arial,sans-serif}header{background:var(--ink);color:white;padding:20px 4vw;display:flex;justify-content:space-between;align-items:center;gap:20px}header strong{font:28px Georgia,serif;letter-spacing:.16em}a{color:inherit}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--brown);background:var(--brown);color:white;padding:9px 13px;border-radius:3px}button.secondary{background:transparent;color:var(--brown)}button.danger{background:#7b3027;border-color:#7b3027}button:disabled{opacity:.5}main{width:min(1200px,92vw);margin:36px auto}.muted{color:var(--muted)}.panel{background:var(--paper);border:1px solid var(--line);padding:22px;margin:20px 0}.panel h2{font:30px Georgia,serif;margin:0 0 8px}.status{min-height:24px;margin:12px 0;color:var(--brown)}.hidden{display:none!important}.item{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}.item h3{margin:0 0 5px;font:22px Georgia,serif}.actions{display:flex;gap:8px;flex-wrap:wrap}.price-edit{width:130px;padding:8px;border:1px solid var(--line);margin-right:8px}.badge{display:inline-block;background:var(--accent);padding:3px 8px;font-size:11px;text-transform:uppercase;letter-spacing:.05em}@media(max-width:650px){.item{grid-template-columns:1fr}.actions{justify-content:flex-start}}
+.manage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 28px}.manage-card{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);padding:20px;transition:transform .18s,border-color .18s}.manage-card:hover{transform:translateY(-2px);border-color:var(--brown)}.manage-card small{display:block;color:var(--brown);font-size:10px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:8px}.manage-card strong{display:block;font:25px Georgia,serif;font-weight:400;margin-bottom:6px}.manage-card span{color:var(--muted);font-size:13px}.manage-heading{font:26px Georgia,serif;font-weight:400;margin:28px 0 10px}@media(max-width:650px){.manage-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><strong>AUREN</strong><div><a href="./">Homepage</a> &nbsp; <button class="secondary" id="logout">Esci</button></div></header>
+<header><strong>AUREN</strong><div><a href="./">Homepage</a> &nbsp; <a href="properties.html">Portale Properties</a> &nbsp; <a href="admin-content.html">Contenuti AUREN</a> &nbsp; <a href="admin-living.html">Gestione Living</a> &nbsp; <a href="admin-design.html">Visual Editor</a> &nbsp; <button class="secondary" id="logout">Esci</button></div></header>
 <main>
 <h1 style="font:40px Georgia,serif;font-weight:400">Area amministrazione</h1>
 <p class="muted">Moderazione degli annunci, gestione delle richieste e listino servizi. Accesso riservato agli account autorizzati AUREN.</p>
 <p id="status" class="status" role="status">Verifica dell'accesso…</p>
 <section id="dashboard" class="hidden">
-<div class="panel"><h2>Annunci in attesa</h2><p class="muted">Approva un annuncio per renderlo visibile pubblicamente.</p><div id="properties"></div></div>
-<div class="panel"><h2>Richieste dei clienti</h2><p class="muted">Queste informazioni sono visibili solo agli amministratori.</p><div id="requests"></div></div>
-<div class="panel"><h2>Listino servizi</h2><p class="muted">Modifica il prezzo in euro e salva. I servizi possono essere attivati o disattivati.</p><div id="services"></div></div>
+<h2 class="manage-heading">Centro di controllo</h2>
+<p class="muted">Scegli l’area da amministrare. Ogni sezione si apre nel proprio pannello dedicato.</p>
+<div class="manage-grid">
+<a class="manage-card" href="admin-design.html"><small>01 / Sito</small><strong>Homepage e grafica</strong><span>Colori, testi principali, ordine e visibilità delle sezioni della home.</span></a>
+<a class="manage-card" href="admin-content.html"><small>02 / Contenuti</small><strong>Pagine e immagini</strong><span>Archivio editoriale, testi, foto e contenuti di Properties, Living, Studio e Journal.</span></a>
+<a class="manage-card" href="properties.html"><small>03 / Properties</small><strong>Portale immobiliare</strong><span>Apri il portale e controlla la parte pubblica degli annunci.</span></a>
+<a class="manage-card" href="admin-living.html"><small>04 / Living</small><strong>Catalogo e ordini</strong><span>Prodotti, varianti, disponibilità, spedizioni e ordini ricevuti.</span></a>
+<a class="manage-card" href="#properties"><small>05 / Moderazione</small><strong>Annunci da approvare</strong><span>Esamina gli annunci inviati e approva o rifiuta la pubblicazione.</span></a>
+<a class="manage-card" href="#requests"><small>06 / Clienti</small><strong>Richieste e contatti</strong><span>Leggi le richieste dei clienti e aggiorna il loro stato.</span></a>
+<a class="manage-card" href="#services"><small>07 / Studio</small><strong>Servizi e listino</strong><span>Aggiungi servizi, aggiorna prezzi e attiva o disattiva le offerte.</span></a>
+<a class="manage-card" href="admin-content.html?section=studio"><small>08 / Studio</small><strong>Contenuti Studio</strong><span>Gestisci testi, immagini e comunicazioni della divisione Studio.</span></a>
+<a class="manage-card" href="admin-content.html?section=journal"><small>09 / Journal</small><strong>Redazione Journal</strong><span>Apri direttamente l’archivio editoriale per creare e aggiornare gli articoli.</span></a>
+<a class="manage-card" href="journal.html"><small>10 / Rivista</small><strong>Anteprima Journal</strong><span>Apri la rivista pubblica per controllare la presentazione degli articoli.</span></a>
+</div>
+
+<div class="panel" id="properties"><h2>Annunci in attesa</h2><p class="muted">Approva un annuncio per renderlo visibile pubblicamente.</p><div id="propertiesList"></div></div>
+<div class="panel" id="requests"><h2>Richieste dei clienti</h2><p class="muted">Queste informazioni sono visibili solo agli amministratori.</p><div id="requestsList"></div></div>
+<div class="panel" id="services"><h2>Listino servizi</h2><p class="muted">Aggiungi i servizi e modifica prezzo, descrizione e disponibilità. I prezzi diventano visibili sulle pagine AUREN collegate al catalogo.</p><form id="newServiceForm" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0"><input id="newServiceName" required maxlength="100" placeholder="Nome servizio" aria-label="Nome servizio"><input id="newServicePrice" required type="number" min="0" step="1" placeholder="Prezzo in euro" aria-label="Prezzo in euro"><input id="newServiceDescription" maxlength="500" placeholder="Descrizione" aria-label="Descrizione" style="grid-column:1/-1"><button type="submit" style="justify-self:start">Aggiungi servizio</button></form><div id="servicesList"></div></div>
 </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
+<script src="assets/js/auren-storage.js"></script>
 <script>
 (() => {
 const db=window.supabase.createClient('https://upcgbbwwghaazsqfbwri.supabase.co','sb_publishable_SrxxuVdqu0TqBEhkfxIO1Q_Xdi834aQ');
@@ -37,10 +55,11 @@ async function init(){
  await Promise.all([loadProperties(),loadRequests(),loadServices()]);
 }
 async function loadProperties(){
- const root=$('properties');const {data,error}=await db.from('properties').select('id,title,city,price,listing_type,status,created_at,owner_id').eq('status','pending').order('created_at',{ascending:false});
+ const root=$('propertiesList');const {data,error}=await db.from('properties').select('id,title,city,price,listing_type,status,created_at,owner_id,image_url').eq('status','pending').order('created_at',{ascending:false});
  if(error){root.textContent='Impossibile caricare gli annunci.';console.error(error);return}
  if(!data?.length){root.textContent='Nessun annuncio in attesa.';return}
- root.innerHTML=data.map(p=>'<div class="item"><div><h3>'+esc(p.title)+'</h3><div>'+esc(p.city)+' · '+esc(p.listing_type)+' · €'+Number(p.price).toLocaleString('it-IT')+'</div><small class="muted">ID: '+esc(p.id)+'</small></div><div class="actions"><button data-publish="'+esc(p.id)+'">Approva</button><button class="danger" data-reject="'+esc(p.id)+'">Rifiuta</button></div></div>').join('');
+ const rows=await Promise.all(data.map(async p=>({...p,preview:await window.AURENStorage.resolveImageUrl(db,p.image_url)})));
+ root.innerHTML=rows.map(p=>'<div class="item"><div>'+(p.preview?'<img src="'+esc(p.preview)+'" alt="Anteprima '+esc(p.title)+'" loading="lazy" style="width:120px;height:82px;object-fit:cover;border-radius:8px;margin-bottom:8px">':'')+'<h3>'+esc(p.title)+'</h3><div>'+esc(p.city)+' · '+esc(p.listing_type)+' · €'+Number(p.price).toLocaleString('it-IT')+'</div><small class="muted">ID: '+esc(p.id)+'</small></div><div class="actions"><button data-publish="'+esc(p.id)+'">Approva</button><button class="danger" data-reject="'+esc(p.id)+'">Rifiuta</button></div></div>').join('');
  root.querySelectorAll('[data-publish]').forEach(b=>b.onclick=()=>setProperty(b.dataset.publish,'published'));
  root.querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>setProperty(b.dataset.reject,'rejected'));
 }
@@ -50,16 +69,17 @@ async function setProperty(id,statusValue){
  status(statusValue==='published'?'Annuncio pubblicato.':'Annuncio rifiutato.');await loadProperties();
 }
 async function loadRequests(){
- const root=$('requests');const {data,error}=await db.from('service_requests').select('id,contact_email,contact_phone,notes,status,created_at').order('created_at',{ascending:false}).limit(100);
+ const root=$('requestsList');const {data,error}=await db.from('service_requests').select('id,contact_email,contact_phone,notes,status,created_at').order('created_at',{ascending:false}).limit(100);
  if(error){root.textContent='Impossibile caricare le richieste.';console.error(error);return}
  if(!data?.length){root.textContent='Nessuna richiesta ricevuta.';return}
  root.innerHTML=data.map(r=>'<div class="item"><div><h3>'+esc((r.notes||'Richiesta cliente').split('\n').find(x=>x.startsWith('Servizio:'))||'Richiesta cliente')+'</h3><div>'+esc(r.contact_email||'')+' '+esc(r.contact_phone||'')+'</div><p>'+esc(r.notes||'')+'</p><span class="badge">'+esc(r.status)+'</span></div><div class="actions"><select aria-label="Stato richiesta" data-request="'+esc(r.id)+'"><option value="pending" '+(r.status==='pending'?'selected':'')+'>In attesa</option><option value="in_progress" '+(r.status==='in_progress'?'selected':'')+'>In lavorazione</option><option value="completed" '+(r.status==='completed'?'selected':'')+'>Completata</option><option value="cancelled" '+(r.status==='cancelled'?'selected':'')+'>Annullata</option></select><button data-save-request="'+esc(r.id)+'">Salva</button></div></div>').join('');
  root.querySelectorAll('[data-save-request]').forEach(b=>b.onclick=async()=>{const id=b.dataset.saveRequest;const value=root.querySelector('[data-request="'+id+'"]').value;const {error}=await db.from('service_requests').update({status:value}).eq('id',id);if(error){status('Non è stato possibile aggiornare la richiesta.');console.error(error)}else{status('Stato richiesta aggiornato.');await loadRequests()}});
 }
+$('newServiceForm').addEventListener('submit',async event=>{event.preventDefault();const name=$('newServiceName').value.trim();const price=Number($('newServicePrice').value);const description=$('newServiceDescription').value.trim();if(!name||!Number.isFinite(price)||price<0){status('Inserisci nome e prezzo validi.');return}const {error}=await db.from('services').insert({name,description,price,active:true});if(error){status('Creazione non riuscita: verifica le autorizzazioni o un eventuale servizio già presente.');console.error(error);return}$('newServiceForm').reset();status('Servizio aggiunto al listino.');await loadServices()});
 async function loadServices(){
- const root=$('services');const {data,error}=await db.from('services').select('id,name,description,price,active').order('name');
+ const root=$('servicesList');const {data,error}=await db.from('services').select('id,name,description,price,active').order('name');
  if(error){root.textContent='Impossibile caricare il listino.';console.error(error);return}
- if(!data?.length){root.textContent='Nessun servizio configurato.';return}
+ if(!data?.length){root.textContent='Nessun servizio configurato. Aggiungi il primo servizio dal modulo qui sopra.';return}
  root.innerHTML=data.map(s=>'<div class="item"><div><h3>'+esc(s.name)+'</h3><div class="muted">'+esc(s.description||'')+'</div><label><input type="checkbox" data-active="'+esc(s.id)+'" '+(s.active?'checked':'')+'> Attivo</label></div><div><input class="price-edit" type="number" min="0" step="1" value="'+Number(s.price)+'" aria-label="Prezzo '+esc(s.name)+'" data-price="'+esc(s.id)+'"><button data-save-service="'+esc(s.id)+'">Salva</button></div></div>').join('');
  root.querySelectorAll('[data-save-service]').forEach(b=>b.onclick=async()=>{const id=b.dataset.saveService;const price=Number(root.querySelector('[data-price="'+id+'"]').value);const active=root.querySelector('[data-active="'+id+'"]').checked;if(!Number.isFinite(price)||price<0){status('Inserisci un prezzo valido.');return}const {error}=await db.from('services').update({price,active}).eq('id',id);if(error){status('Modifica non riuscita: verifica le autorizzazioni admin.');console.error(error)}else status('Listino aggiornato.')});
 }
