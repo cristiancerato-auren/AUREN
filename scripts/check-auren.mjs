@@ -37,6 +37,14 @@ checkHtmlScripts(files.living, "living.html");
 checkHtmlScripts(files.adminLiving, "admin-living.html");
 checkHtmlScripts(files.studio, "studio.html");
 checkHtmlScripts(files.journal, "journal.html");
+
+function assertUniqueIds(html, filename) {
+  const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/gi)].map((match) => match[1]);
+  const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+  assert.deepEqual(duplicates, [], "Duplicate HTML IDs detected in " + filename + ": " + duplicates.join(", "));
+  console.log("✓ Unique DOM IDs: " + filename);
+}
+assertUniqueIds(files.admin, "admin.html");
 new vm.Script(files.live, {filename:"assets/js/auren-live.js"});
 new vm.Script(files.storage, {filename:"assets/js/auren-storage.js"});
 console.log("✓ Private storage helper JavaScript syntax");
