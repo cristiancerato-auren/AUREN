@@ -44,7 +44,18 @@ function assertUniqueIds(html, filename) {
   assert.deepEqual(duplicates, [], "Duplicate HTML IDs detected in " + filename + ": " + duplicates.join(", "));
   console.log("✓ Unique DOM IDs: " + filename);
 }
-assertUniqueIds(files.admin, "admin.html");
+[
+  ["index", "index.html"],
+  ["properties", "properties.html"],
+  ["account", "account.html"],
+  ["admin", "admin.html"],
+  ["living", "living.html"],
+  ["adminLiving", "admin-living.html"],
+  ["studio", "studio.html"],
+  ["journal", "journal.html"],
+  ["privacy", "privacy.html"],
+  ["terms", "terms.html"],
+].forEach(([key, filename]) => assertUniqueIds(files[key], filename));
 new vm.Script(files.live, {filename:"assets/js/auren-live.js"});
 new vm.Script(files.storage, {filename:"assets/js/auren-storage.js"});
 console.log("✓ Private storage helper JavaScript syntax");
