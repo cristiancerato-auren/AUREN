@@ -35,7 +35,7 @@ button{cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:wh
 </section>
 <section class="panel"><h2>Disposizione delle sezioni</h2><p class="muted">Trascina le righe per cambiare l’ordine. Puoi nascondere o mostrare ogni sezione.</p><div id="sections" class="section-list"></div></section>
 <section class="panel"><h2>Nuove sezioni</h2><p class="muted">Aggiungi un blocco editoriale con titolo e testo alla homepage.</p><div id="blocks"></div><button id="addBlock" class="secondary" type="button">+ Aggiungi sezione</button></section>
-<div class="actions"><button id="save">Salva e pubblica modifiche</button><button id="reset" class="secondary">Ripristina impostazioni iniziali</button></div>
+<div class="actions"><button id="save">Salva bozza</button><button id="publish" class="secondary">Pubblica homepage</button><button id="reset" class="secondary">Ripristina impostazioni iniziali</button></div><p class="muted">“Salva bozza” conserva le modifiche solo nell’area amministrativa. “Pubblica homepage” applica esplicitamente la configurazione ai visitatori.</p>
 </div>
 <aside class="preview"><h2>Anteprima stile</h2><p class="muted">Esempio visivo dei colori e del carattere selezionati.</p><div class="sample"><div style="font-size:11px;letter-spacing:2px">AUREN / DESIGN</div><h2 id="previewTitle">Quattro mondi. Un’unica visione.</h2><p id="previewText">Una nuova identità, la stessa visione.</p><button type="button" id="previewButton">Scopri AUREN</button></div></aside>
 </div>
@@ -71,27 +71,34 @@ function bind(){
  $('heroTitle').addEventListener('input',()=>{config.heroTitle=$('heroTitle').value;preview()});
  $('heroSubtitle').addEventListener('input',()=>{config.heroSubtitle=$('heroSubtitle').value;preview()});
  $('addBlock').onclick=()=>{if(config.customBlocks.length>=12){status('Puoi aggiungere al massimo 12 sezioni.');return}config.customBlocks.push({title:'Nuova sezione',text:'Inserisci qui il tuo testo.'});renderBlocks()};
- $('save').onclick=save;$('reset').onclick=()=>{if(!confirm('Ripristinare le impostazioni iniziali? Le modifiche correnti non salvate andranno perse.'))return;config=structuredClone(defaults);fill();status('Impostazioni iniziali caricate. Premi Salva per applicarle.')};
+ $('save').onclick=saveDraft;$('publish').onclick=publish;$('reset').onclick=()=>{if(!confirm('Ripristinare le impostazioni iniziali? Le modifiche correnti non salvate andranno perse.'))return;config=structuredClone(defaults);fill();status('Impostazioni iniziali caricate. Premi Salva per applicarle.')};
 }
 function preview(){$('previewTitle').textContent=config.heroTitle;$('previewText').textContent=config.heroSubtitle;document.querySelector('.preview').style.setProperty('--ink',config.colors.ink);document.querySelector('.preview').style.background=config.colors.paper;document.querySelector('.preview').style.backgroundImage=config.texture==='marble'?'radial-gradient(ellipse at 18% 20%,#ffffff88,transparent 42%),radial-gradient(ellipse at 80% 75%,#c9b8a566,transparent 48%)':config.texture==='linen'?'repeating-linear-gradient(0deg,#8b735008 0px,#8b735008 1px,transparent 1px,transparent 5px),repeating-linear-gradient(90deg,#8b735008 0px,#8b735008 1px,transparent 1px,transparent 5px)':'none';document.querySelector('.sample').style.background=config.colors.white;document.querySelector('.sample').style.color=config.colors.ink;document.querySelector('.preview h2').style.fontFamily=config.font;$('previewButton').style.background=config.colors.ink;$('previewButton').style.color=config.colors.white}
 function fill(){['ink','paper','accent','white'].forEach(k=>$(k).value=config.colors[k]);$('font').value=config.font;$('texture').value=config.texture||'none';$('heroTitle').value=config.heroTitle;$('heroSubtitle').value=config.heroSubtitle;renderSections();renderBlocks();preview()}
-async function save(){
- const btn=$('save');btn.disabled=true;status('Salvataggio in corso…');
+async function writeConfig(contentKey,isPublished,successMessage){
+ const btn=$('save'),publishBtn=$('publish');btn.disabled=true;publishBtn.disabled=true;status('Salvataggio in corso…');
  try{
   const {data:sessionData}=await db.auth.getSession();const user=sessionData?.session?.user;if(!user)throw new Error('Sessione scaduta. Accedi di nuovo.');
-  const row={section:'home',content_key:'homepage-design',content_type:'design',payload:config,is_published:true,sort_order:-100,updated_by:user.id,updated_at:new Date().toISOString()};
+  const row={section:'home',content_key:contentKey,content_type:'design',payload:config,is_published:isPublished,sort_order:-100,updated_by:user.id,updated_at:new Date().toISOString()};
   const {error}=await db.from('site_content').upsert(row,{onConflict:'content_key'});if(error)throw error;
-  status('Modifiche salvate e pubblicate sulla homepage.');
- }catch(e){console.error(e);status('Salvataggio non riuscito. Verifica accesso amministratore e autorizzazioni: '+(e.message||''))}
- finally{btn.disabled=false}
+  status(successMessage);
+ }catch(e){console.error(e);status('Salvataggio non riuscito: '+(e.message||'verifica le autorizzazioni'))}
+ finally{btn.disabled=false;publishBtn.disabled=false}
+}
+function saveDraft(){return writeConfig('homepage-design-draft',false,'Bozza salvata. Non è visibile ai visitatori.')}
+function publish(){
+ if(!confirm('Confermi la pubblicazione della nuova homepage per tutti i visitatori del sito AUREN?'))return;
+ return writeConfig('homepage-design',true,'Homepage pubblicata. Le modifiche sono ora visibili ai visitatori.');
 }
 async function init(){
  const {data,error}=await db.auth.getSession();if(error||!data.session){status('Accedi con un account amministratore AUREN.');return}
  const {data:profile,error:pe}=await db.from('profiles').select('account_type').eq('id',data.session.user.id).maybeSingle();
  if(pe||profile?.account_type!=='admin'){status('Accesso negato: serve un account admin.');return}
- const {data:row,error:se}=await db.from('site_content').select('payload').eq('content_key','homepage-design').eq('is_published',true).maybeSingle();
- if(!se&&row?.payload)config={...structuredClone(defaults),...row.payload,colors:{...defaults.colors,...row.payload.colors}};
- else if(se)status('Lettura impostazioni non riuscita: '+se.message);
+ const {data:draft,error:de}=await db.from('site_content').select('payload').eq('content_key','homepage-design-draft').eq('is_published',false).maybeSingle();
+ const {data:published,error:pe2}=await db.from('site_content').select('payload').eq('content_key','homepage-design').eq('is_published',true).maybeSingle();
+ const saved=draft?.payload||published?.payload;
+ if(saved)config={...structuredClone(defaults),...saved,colors:{...defaults.colors,...saved.colors}};
+ if(de||pe2)status('Lettura configurazione parziale: '+(de?.message||pe2?.message));
  $('editor').hidden=false;bind();fill();
 }
 init().catch(e=>{console.error(e);status('Errore durante il caricamento dell’editor.')});
