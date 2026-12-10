@@ -45,9 +45,9 @@ button{cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:wh
 (() => {
 const db=window.supabase.createClient('https://upcgbbwwghaazsqfbwri.supabase.co','sb_publishable_SrxxuVdqu0TqBEhkfxIO1Q_Xdi834aQ');
 const $=id=>document.getElementById(id), status=t=>$('status').textContent=t;
-const defaults=window.AURENDesign?.defaults||{colors:{ink:'#30241D',paper:'#F2E8DC',accent:'#9B765A',white:'#FFFAF3'},font:'Georgia, "Times New Roman", serif',heroTitle:'Quattro mondi. Un’unica visione.',heroSubtitle:'AUREN riunisce immobiliare, arredamento, servizi creativi e ispirazione in un unico universo. Esplora i quattro mondi e scegli ciò di cui hai bisogno.',sectionOrder:['hero','divisions','explore','living-info','services','studio-info','how','sell','journal'],hiddenSections:[],customBlocks:[]};
+const defaults=window.AURENDesign?.defaults||{colors:{ink:'#30241D',paper:'#F2E8DC',accent:'#9B765A',white:'#FFFAF3'},font:'Georgia, "Times New Roman", serif',heroTitle:'Quattro mondi. Un’unica visione.',heroSubtitle:'AUREN riunisce immobiliare, arredamento, servizi creativi e ispirazione in un unico universo. Esplora i quattro mondi e scegli ciò di cui hai bisogno.',sectionOrder:['hero','divisions','explore','living-info','services','how','sell','journal'],hiddenSections:[],customBlocks:[]};
 let config=structuredClone(defaults),dragged=null;
-const labels=window.AURENDesign?.labels||{hero:'Hero',divisions:'I quattro mondi',explore:'Immobili in evidenza','living-info':'Auren Living',services:'Servizi','studio-info':'Auren Studio',how:'Valori AUREN',sell:'Vendi con AUREN',journal:'Journal'};
+const labels=window.AURENDesign?.labels||{hero:'Hero',divisions:'I quattro mondi',explore:'Immobili in evidenza','living-info':'Auren Living',services:'Servizi',how:'Valori AUREN',sell:'Vendi con AUREN',journal:'Journal'};
 function renderSections(){
  const root=$('sections');root.replaceChildren();
  config.sectionOrder.forEach((id,index)=>{
