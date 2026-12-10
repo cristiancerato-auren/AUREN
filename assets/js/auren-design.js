@@ -10,13 +10,13 @@
     texture: 'none',
     heroTitle: 'Quattro mondi. Un’unica visione.',
     heroSubtitle: 'AUREN riunisce immobiliare, arredamento, servizi creativi e ispirazione in un unico universo. Esplora i quattro mondi e scegli ciò di cui hai bisogno.',
-    sectionOrder: ['hero','divisions','explore','living-info','services','studio-info','how','sell','journal'],
+    sectionOrder: ['hero','divisions','explore','living-info','services','how','sell','journal'],
     hiddenSections: [],
     customBlocks: []
   };
   const SECTION_LABELS = {
     hero:'Hero / presentazione', divisions:'I quattro mondi', explore:'Immobili in evidenza',
-    'living-info':'Auren Living', services:'Servizi', 'studio-info':'Auren Studio',
+    'living-info':'Auren Living', services:'Servizi', 
     how:'Valori AUREN', sell:'Vendi con AUREN', journal:'Journal'
   };
   function safeColor(value, fallback) {
