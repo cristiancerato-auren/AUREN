@@ -166,7 +166,7 @@ async function loadMine(){
 }
 $('detailContent').addEventListener('submit',async e=>{if(e.target.id!=='contactForm')return;e.preventDefault();const email=$('contactEmail').value.trim(),phone=$('contactPhone').value.trim();if(!email&&!phone){toast('Inserisci almeno email oppure telefono.');return}const button=$('sendContact');button.disabled=true;try{const title=$('detailTitle')?.textContent||'Immobile';const notes=['Richiesta informazioni immobile: '+title,'ID immobile: '+(activeProperty?.id||''),'Nome: '+$('contactName').value.trim(),'Messaggio: '+$('contactMessage').value.trim()].join('\\n');const {error}=await db.from('service_requests').insert({user_id:session?.user?.id||null,service_id:null,contact_email:email||null,contact_phone:phone||null,notes,status:'pending'});if(error)throw error;$('contactForm').reset();toast('Richiesta inviata. Grazie per aver contattato AUREN.')}catch(error){console.error('AUREN property inquiry:',error);toast('Invio non riuscito. Riprova più tardi.')}finally{button.disabled=false}});
 async function startPublish(){
- if(!session){toast('Accedi o crea un account AUREN per pubblicare un immobile.');location.href='account.html';return}
+ if(!session){toast('Accedi o crea un account AUREN per pubblicare un immobile.');location.href='account.html?returnTo='+encodeURIComponent('properties.html?publish=1');return}
  openModal('listingModal');
 }
 $('publishBtn').addEventListener('click',startPublish);$('publishBtn2').addEventListener('click',startPublish);$('publishHeroBtn').addEventListener('click',startPublish);
@@ -204,6 +204,7 @@ db.auth.getSession().then(({data,error})=>{
  if(error)console.warn(error);
  session=data?.session||null;
  if(session){$('accountLink').textContent='Il mio account';$('myProperties').hidden=false;loadMine()}
+ if(new URLSearchParams(location.search).get('publish')==='1')startPublish();
 });
 db.auth.onAuthStateChange((_event,next)=>{session=next;$('accountLink').textContent=session?'Il mio account':'Accedi';$('myProperties').hidden=!session;if(session)loadMine()});
 loadListings();
