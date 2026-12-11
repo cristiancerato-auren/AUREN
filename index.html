@@ -71,6 +71,9 @@ footer{background:#E9DCCF;padding:34px 0}.foot{display:flex;align-items:center;j
 
 
 
+/* Homepage cleanup: keep legacy interactive markup available to scripts but remove duplicate visible blocks */
+.valuation-banner,.properties-home-section,#living-info,.services-section,.stats,.sell{display:none!important}
+.divisions{padding-top:34px}
 /* AUREN Journal — magazine feature banner */
 .journal-feature{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;min-height:300px;margin:0 0 28px;background:#39251B;color:#F7F1E8;overflow:hidden;text-decoration:none}
 .journal-feature-copy{padding:clamp(28px,5vw,58px)}
@@ -228,13 +231,28 @@ footer{background:#E7D7C6}
   <div class="valuation-banner-copy">Valuta il tuo immobile con la nostra intelligenza artificiale.<br>Ricevi subito una stima personalizzata e un report dedicato.</div>
   <a class="btn valuation-banner-cta" href="valuation.html">Valuta il tuo immobile →</a>
 </section>
-<section class="wrap divisions" id="divisions">
+  <a class="journal-feature" href="journal.html" aria-label="Apri AUREN Journal">
+      <div class="journal-feature-copy">
+        <div class="journal-feature-kicker">AUREN JOURNAL</div>
+        <h3>Il magazine di immobiliare,<br>design, mercati e cultura.</h3>
+        <p>Analisi di mercato, guide alla ristrutturazione, tendenze, viaggi e nuove opportunità di investimento in Italia e all’estero.</p>
+        <span class="journal-feature-cta">Vai al Journal <b>↗</b></span>
+      </div>
+      <div class="journal-feature-art" aria-hidden="true">
+        <div class="journal-cover">
+          <div class="journal-cover-title">AUREN<br><em>Journal</em></div>
+          <div class="journal-cover-photo"></div>
+          <div class="journal-cover-caption">REAL ESTATE / DESIGN / INVESTMENT<br>TRAVEL / ARTE / LIFESTYLE</div>
+        </div>
+      </div>
+    </a>
+  <section class="wrap divisions" id="divisions">
   <div class="section-head"><div><div class="eyebrow">DISCOVER THE AUREN UNIVERSE</div><h2>Un brand. Quattro possibilità.</h2></div><p>Dalla casa in cui vivere agli spazi da creare.</p></div>
   <div class="division-grid">
     <a class="division-card properties" id="properties" href="properties.html"><div class="division-number">01 / REAL ESTATE</div><div class="division-content"><h3>AUREN <em>Properties</em></h3><p>Trova, vendi o valorizza una proprietà. Annunci di privati e agenzie, con libertà di scelta.</p><span>Esplora gli immobili <b>↗</b></span></div></a>
     <a class="division-card living" id="living" href="living.html"><div class="division-number">02 / FURNITURE & DESIGN</div><div class="division-content"><h3>AUREN <em>Living</em></h3><p>Arredi, oggetti e collezioni selezionate: il design per dare carattere a ogni ambiente.</p><span>Scopri il mondo Living <b>↗</b></span></div></a>
     <a class="division-card studio" id="studio" href="studio.html"><div class="division-number">03 / CREATIVE SERVICES</div><div class="division-content"><h3>AUREN <em>Studio</em></h3><p>Fotografia, video, rendering e consulenze per presentare e trasformare gli spazi.</p><span>Scopri i servizi <b>↗</b></span></div></a>
-    <a class="division-card journal-world" href="journal.html"><div class="division-number">04 / STORIES & INSPIRATION</div><div class="division-content"><h3>AUREN <em>Journal</em></h3><p>Storie, luoghi, design e ispirazioni per chi ama vivere gli spazi.</p><span>Scopri Journal <b>↗</b></span></div></a>
+    
     
   </div>
 </section>
@@ -279,21 +297,6 @@ footer{background:#E7D7C6}
     <div><div class="section-brand">AUREN / JOURNAL</div><h2>Spaces, objects,<br><em>stories.</em></h2></div>
     <p>Uno sguardo curato sul mondo che ci circonda: luoghi da scoprire, idee di design, fotografia e arte. Una selezione per chi ama vivere gli spazi con intenzione.</p>
   </div>
-  <a class="journal-feature" href="journal.html" aria-label="Apri AUREN Journal">
-    <div class="journal-feature-copy">
-      <div class="journal-feature-kicker">AUREN JOURNAL</div>
-      <h3>Il magazine di immobiliare,<br>design, mercati e cultura.</h3>
-      <p>Analisi di mercato, guide alla ristrutturazione, tendenze, viaggi e nuove opportunità di investimento in Italia e all’estero.</p>
-      <span class="journal-feature-cta">Vai al Journal <b>↗</b></span>
-    </div>
-    <div class="journal-feature-art" aria-hidden="true">
-      <div class="journal-cover">
-        <div class="journal-cover-title">AUREN<br><em>Journal</em></div>
-        <div class="journal-cover-photo"></div>
-        <div class="journal-cover-caption">REAL ESTATE / DESIGN / INVESTMENT<br>TRAVEL / ARTE / LIFESTYLE</div>
-      </div>
-    </div>
-  </a>
   <div class="journal-grid">
     <article class="journal-card"><div class="journal-photo realestate" role="img" aria-label="Architettura residenziale contemporanea"></div><div class="journal-card-body"><div class="journal-kicker">01 / Real Estate</div><h3>Le case raccontano più di quanto immaginiamo.</h3><p>Architettura, mercato immobiliare e dettagli che aiutano a riconoscere il potenziale di uno spazio.</p><a class="journal-link" href="mailto:hello@aurenliving.it?subject=AUREN%20Journal%20-%20Real%20Estate">Esplora il tema ↗</a></div></article>
     <article class="journal-card"><div class="journal-photo design" role="img" aria-label="Interno contemporaneo con arredi di design"></div><div class="journal-card-body"><div class="journal-kicker">02 / Design & Living</div><h3>Il design è il modo in cui abitiamo.</h3><p>Materiali, oggetti, interni e nuove idee per dare carattere agli ambienti quotidiani.</p><a class="journal-link" href="mailto:hello@aurenliving.it?subject=AUREN%20Journal%20-%20Design">Scopri le idee ↗</a></div></article>
