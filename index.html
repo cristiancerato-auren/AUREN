@@ -47,7 +47,8 @@ footer{background:#E9DCCF;padding:34px 0}.foot{display:flex;align-items:center;j
 .journal-intro h2{font:400 clamp(38px,5vw,58px)/1.03 var(--serif);letter-spacing:-1.7px;margin:12px 0}
 .journal-intro p{max-width:460px;color:var(--muted);font-size:14px;margin:0 0 5px}
 .journal-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
-.journal-card{background:var(--white);border:1px solid var(--line);min-width:0}
+.journal-card{background:var(--white);border:1px solid var(--line);min-width:0;display:block;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.journal-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #17251f0d}.journal-card:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
 .journal-photo{height:190px;background-size:cover;background-position:center}
 .journal-card:first-child .journal-photo{height:240px}
 .journal-photo.realestate{background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85')}
@@ -289,9 +290,9 @@ footer{background:#E7D7C6}
       </div>
     </a>
   <div class="journal-grid">
-    <article class="journal-card"><div class="journal-photo realestate" role="img" aria-label="Architettura residenziale contemporanea"></div><div class="journal-card-body"><div class="journal-kicker">01 / Real Estate</div><h3>Le case raccontano più di quanto immaginiamo.</h3><p>Architettura, mercato immobiliare e dettagli che aiutano a riconoscere il potenziale di uno spazio.</p><a class="journal-link" href="mailto:hello@aurenliving.it?subject=AUREN%20Journal%20-%20Real%20Estate">Esplora il tema ↗</a></div></article>
-    <article class="journal-card"><div class="journal-photo design" role="img" aria-label="Interno contemporaneo con arredi di design"></div><div class="journal-card-body"><div class="journal-kicker">02 / Design & Living</div><h3>Il design è il modo in cui abitiamo.</h3><p>Materiali, oggetti, interni e nuove idee per dare carattere agli ambienti quotidiani.</p><a class="journal-link" href="mailto:hello@aurenliving.it?subject=AUREN%20Journal%20-%20Design">Scopri le idee ↗</a></div></article>
-    <article class="journal-card"><div class="journal-photo art" role="img" aria-label="Opera d'arte contemporanea in una galleria"></div><div class="journal-card-body"><div class="journal-kicker">03 / Photography & Art</div><h3>Guardare il mondo da un'altra prospettiva.</h3><p>Fotografia, artisti, mostre e progetti visivi tra cultura, architettura e creatività.</p><a class="journal-link" href="mailto:hello@aurenliving.it?subject=AUREN%20Journal%20-%20Art%20%26%20Photography">Lasciati ispirare ↗</a></div></article>
+    <a class="journal-card" href="journal.html#real-estate" aria-label="Vai alla sezione Immobiliare del Journal"><div class="journal-photo realestate" role="img" aria-label="Architettura residenziale contemporanea"></div><div class="journal-card-body"><div class="journal-kicker">01 / Real Estate</div><h3>Le case raccontano più di quanto immaginiamo.</h3><p>Architettura, mercato immobiliare e dettagli che aiutano a riconoscere il potenziale di uno spazio.</p><span class="journal-link">Esplora il tema ↗</span></div></a>
+    <a class="journal-card" href="journal.html#design-living" aria-label="Vai alla sezione Design & Living del Journal"><div class="journal-photo design" role="img" aria-label="Interno contemporaneo con arredi di design"></div><div class="journal-card-body"><div class="journal-kicker">02 / Design & Living</div><h3>Il design è il modo in cui abitiamo.</h3><p>Materiali, oggetti, interni e nuove idee per dare carattere agli ambienti quotidiani.</p><span class="journal-link">Scopri le idee ↗</span></div></a>
+    <a class="journal-card" href="journal.html#arte-cultura" aria-label="Vai alla sezione Arte & Cultura del Journal"><div class="journal-photo art" role="img" aria-label="Opera d'arte contemporanea in una galleria"></div><div class="journal-card-body"><div class="journal-kicker">03 / Photography & Art</div><h3>Guardare il mondo da un'altra prospettiva.</h3><p>Fotografia, artisti, mostre e progetti visivi tra cultura, architettura e creatività.</p><span class="journal-link">Lasciati ispirare ↗</span></div></a>
   </div>
   <div class="newsletter">
     <div><div class="eyebrow">THE AUREN LETTER</div><h2>Good spaces.<br>Good ideas.</h2><p>Una lettera periodica con storie, ispirazioni e novità selezionate dal mondo dell'immobiliare, del design, della fotografia e dell'arte.</p></div>
