@@ -56,7 +56,7 @@ header{position:sticky;top:0;z-index:10;background:#f4eee7ed;border-bottom:1px s
 <div class="field"><label for="newBaths">Bagni</label><input id="newBaths" type="number" min="0" max="30" step="1"></div>
 <div class="field"><label for="newImage">Immagine principale (URL HTTPS)</label><input id="newImage" type="url" placeholder="https://…"></div>
 <div class="field full"><label for="newFiles">Fotografie dell'immobile (JPG, PNG o WebP)</label><input id="newFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple><small class="help">Massimo 20 fotografie, 5 MB ciascuna. Le fotografie degli annunci in attesa restano private.</small></div>
-<div class="field full"><label for="newDescription">Descrizione</label>
+<div class="field full"><label for="newDescription">Descrizione</label><textarea id="newDescription" maxlength="5000" required placeholder="Descrivi le caratteristiche principali dell'immobile"></textarea></div>
 <div class="field full"><label for="publisherType">TIPOLOGIA PUBBLICATORE</label><select id="publisherType" required><option value="private">Privato</option><option value="agency">Agenzia immobiliare</option></select><small class="help">Indica chi pubblica l'annuncio. La scelta sarà mostrata nella scheda dell'immobile.</small></div>
 <div class="field full" id="agencyFields" hidden><label for="agencyName">Nome agenzia</label><input id="agencyName" maxlength="160" placeholder="Ragione sociale / nome agenzia"><label for="agencyVat" style="margin-top:10px">Partita IVA (facoltativa)</label><input id="agencyVat" maxlength="32" placeholder="Partita IVA"><label for="agencyAgent" style="margin-top:10px">Agente di riferimento</label><input id="agencyAgent" maxlength="120" placeholder="Nome e cognome dell'agente"></div>
 <div class="field full"><div class="form-section-title">01 / IDENTIFICAZIONE E INCARICO</div></div>
@@ -102,7 +102,6 @@ header{position:sticky;top:0;z-index:10;background:#f4eee7ed;border-bottom:1px s
 <div class="field"><label for="keys">Chiavi in agenzia</label><select id="keys"><option value="">Non specificato</option><option value="yes">Sì</option><option value="no">No</option></select></div>
 <div class="field"><label for="prestige">Annuncio di prestigio</label><select id="prestige"><option value="no">No</option><option value="yes">Sì</option></select></div>
 <div class="field full"><label for="internalNotes">Note interne (non pubbliche)</label><textarea id="internalNotes" maxlength="3000" placeholder="Informazioni riservate per la gestione dell'annuncio…"></textarea></div>
-<textarea id="newDescription" maxlength="5000" required placeholder="Descrivi le caratteristiche principali dell'immobile"></textarea></div>
 </div><p class="help">L'annuncio viene salvato come “in attesa” e non è visibile al pubblico finché non viene approvato. Inserisci solo informazioni che sei autorizzato a pubblicare.</p><button class="btn" id="submitListing" type="submit">Invia annuncio</button></form></div></div>
 <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="dialog"><div class="dialog-head"><div class="eyebrow">Scheda immobile</div><button class="close" id="closeDetail" type="button" aria-label="Chiudi">×</button></div><div id="detailContent"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -127,7 +126,7 @@ function statusLabel(value){return ({pending:'In verifica',published:'Pubblicato
 function render(items){
  const root=$('listings');$('resultCount').textContent=items.length+' immobili';
  if(!items.length){root.innerHTML='<div class="empty">Non ci sono immobili che corrispondono ai filtri selezionati.</div>';return}
- root.innerHTML=items.map(p=>{const img=safeImage(p.image_url);return '<article class="card"><div class="image">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="'+esc(p.title)+'">':'')+'<span class="tag">'+(p.listing_type==='rent'?'Affitto':'Vendita')+'</span></div><div class="card-body"><div class="place">'+esc(p.city)+' · '+esc(p.property_type||'Immobile')+'</div><h3>'+esc(p.title)+'</h3><div class="facts"><span>'+ (p.surface_sqm?esc(p.surface_sqm)+' m²':'Superficie n.d.')+'</span><span>'+ (p.bedrooms!==null&&p.bedrooms!==undefined?esc(p.bedrooms)+' camere':'Camere n.d.')+'</span><span>'+ (p.bathrooms!==null&&p.bathrooms!==undefined?esc(p.bathrooms)+' bagni':'')+'</span></div><div class="price-row"><span class="price">'+euro(p.price)+'</span><button class="detail" type="button" data-detail="'+esc(p.id)+'">Dettagli ↗</button></div></div></article>'}).join('');
+ root.innerHTML=items.map(p=>{const img=safeImage(p.image_url);return '<article class="card"><div class="image">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="'+esc(p.title)+'">':'')+'<span class="tag">' +(p.listing_type==='rent'?'Affitto':'Vendita')+'</span><span class="tag" style="left:auto;right:12px">'+(p.publisher_type==='agency'?'Agenzia':'Privato')+'</span></div><div class="card-body"><div class="place">'+esc(p.city)+' · '+esc(p.property_type||'Immobile')+'</div><h3>'+esc(p.title)+'</h3><div class="facts"><span>'+ (p.surface_sqm?esc(p.surface_sqm)+' m²':'Superficie n.d.')+'</span><span>'+ (p.bedrooms!==null&&p.bedrooms!==undefined?esc(p.bedrooms)+' camere':'Camere n.d.')+'</span><span>'+ (p.bathrooms!==null&&p.bathrooms!==undefined?esc(p.bathrooms)+' bagni':'')+'</span></div><div class="price-row"><span class="price">'+euro(p.price)+'</span><button class="detail" type="button" data-detail="'+esc(p.id)+'">Dettagli ↗</button></div></div></article>'}).join('');
  root.querySelectorAll('[data-detail]').forEach(button=>button.addEventListener('click',()=>showDetail(button.dataset.detail)));
 }
 function applyFilters(){
@@ -143,7 +142,7 @@ function applyFilters(){
 }
 async function loadListings(){
  $('listings').innerHTML='<div class="empty">Caricamento annunci…</div>';
- const {data,error}=await db.from('properties').select('id,title,description,property_type,listing_type,price,city,surface_sqm,bedrooms,bathrooms,image_url,created_at').eq('status','published').order('created_at',{ascending:false}).limit(100);
+ const {data,error}=await db.from('properties').select('id,title,description,property_type,listing_type,price,city,surface_sqm,bedrooms,bathrooms,image_url,created_at,publisher_type').eq('status','published').order('created_at',{ascending:false}).limit(100);
  if(error){console.error('AUREN Properties:',error);$('listings').innerHTML='<div class="empty">Non è stato possibile caricare gli annunci. Riprova più tardi.</div>';$('resultCount').textContent='Servizio temporaneamente non disponibile';return}
  allListings=await Promise.all((data||[]).map(async p=>({...p,image_url:await window.AURENStorage.resolveImageUrl(db,p.image_url)})));applyFilters();
 }
