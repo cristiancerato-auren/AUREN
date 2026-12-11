@@ -23,7 +23,7 @@ header{position:sticky;top:0;z-index:10;background:#f4eee7ed;border-bottom:1px s
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html">AUREN<small>PROPERTIES</small></a><nav class="links" aria-label="Navigazione"><a href="index.html">AUREN</a><a href="living.html">Living</a><a href="journal.html">Journal</a><a href="index.html#studio">Studio</a></nav><div class="nav-actions"><a class="btn ghost" id="accountLink" href="account.html">Accedi</a><button class="btn" id="publishBtn" type="button">Pubblica immobile</button></div></div></header>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">Il portale immobiliare AUREN</div><h1>Trova il tuo prossimo <em>spazio.</em></h1><p>Esplora immobili selezionati, confronta le opportunità e gestisci i tuoi annunci in un unico ambiente. Per privati e professionisti.</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="#annunci">Esplora gli immobili</a><a class="btn ghost" href="valuation.html">Valuta il tuo immobile ↗</a></div></div><div class="hero-art" role="img" aria-label="Interno di una residenza contemporanea"></div></section>
+<section class="hero"><div><div class="eyebrow">Il portale immobiliare AUREN</div><h1>Trova il tuo prossimo <em>spazio.</em></h1><p>Esplora immobili selezionati, confronta le opportunità e gestisci i tuoi annunci in un unico ambiente. Per privati e professionisti.</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="#annunci">Esplora gli immobili</a><a class="btn ghost" href="valuation.html">Valuta il tuo immobile ↗</a><button class="btn ghost" id="publishHeroBtn" type="button">Pubblica immobile ↗</button></div></div><div class="hero-art" role="img" aria-label="Interno di una residenza contemporanea"></div></section>
 <section id="annunci" class="properties-search">
 <div class="properties-intro"><div class="eyebrow">AUREN / PROPERTIES</div><h1>Trova la tua prossima proprietà</h1><p>Immobili selezionati in vendita e in affitto, da privati e da agenzie.</p></div>
 <form class="search" id="searchForm">
@@ -119,7 +119,7 @@ async function startPublish(){
  if(!session){toast('Accedi o crea un account AUREN per pubblicare un immobile.');location.href='account.html';return}
  openModal('listingModal');
 }
-$('publishBtn').addEventListener('click',startPublish);$('publishBtn2').addEventListener('click',startPublish);
+$('publishBtn').addEventListener('click',startPublish);$('publishBtn2').addEventListener('click',startPublish);$('publishHeroBtn').addEventListener('click',startPublish);
 $('closeListing').addEventListener('click',()=>closeModal('listingModal'));$('closeDetail').addEventListener('click',()=>closeModal('detailModal'));
 ['listingModal','detailModal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))closeModal(id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal('listingModal');closeModal('detailModal')}});
