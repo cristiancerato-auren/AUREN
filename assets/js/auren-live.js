@@ -21,30 +21,30 @@
   render();
 
   async function refreshListings() {
-    const { data, error } = await db.from('properties')
-      .select('id,title,description,property_type,listing_type,price,city,surface_sqm,bedrooms,image_url')
-      .eq('status', 'published').order('created_at', { ascending: false });
-    if (error) {
-      console.error('AUREN listings:', error.message);
+    try {
+      const response = await fetch('https://kcmicpcfrvpbrvkfuktp.supabase.co/functions/v1/living-property-feed', { headers: { Accept: 'application/json' } });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || 'property_feed_unavailable');
+      listings = (payload.listings || []).map(p => ({
+        id: p.id, title: p.title, location: p.city || '', price: Number(p.price || 0),
+        purpose: p.listing_type || 'sale', type: p.property_type || 'Immobile',
+        area: p.surface_sqm, beds: p.bedrooms, source: 'agency',
+        image: p.image_url || '', description: p.description || ''
+      }));
+      render();
+      if (!listings.length) {
+        const grid = document.getElementById('listingGrid');
+        if (grid) grid.innerHTML = '<div class="empty">Immobili in arrivo<br><small>Le nuove proprietà pubblicate da AUREN Management appariranno qui.</small></div>';
+        const count = document.getElementById('resultCount');
+        if (count) count.textContent = 'Nuove proprietà in arrivo';
+      }
+    } catch (error) {
+      console.error('AUREN Management listings:', error);
       listings = [];
       render();
-      notify('Non è stato possibile caricare gli annunci. Riprova più tardi.');
-      return;
+      const grid = document.getElementById('listingGrid');
+      if (grid) grid.innerHTML = '<div class="empty">Gli immobili non sono momentaneamente disponibili. Riprova più tardi.</div>';
     }
-    listings = (data || []).map(p => ({
-      id: p.id,
-      title: p.title,
-      location: p.city || '',
-      price: Number(p.price || 0),
-      purpose: p.listing_type || 'sale',
-      type: p.property_type || 'Immobile',
-      area: p.surface_sqm,
-      beds: p.bedrooms,
-      source: 'agency',
-      image: p.image_url || '',
-      description: p.description || ''
-    }));
-    render();
   }
   awaitSession();
   function awaitSession() {
