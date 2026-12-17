@@ -710,4 +710,54 @@ render();
 .planner-panel .muted,.planner-panel .planner-upcoming small,.planner-footnote{color:#d8c8b5!important}
 .planner-main .eyebrow,.planner-panel .eyebrow{color:#d6b58c!important}
 </style>
+
+<style id="auren-calendar-contrast-hard-fix">
+/* Contrasto calendario: pannelli marrone = testo bianco/avorio; tessere giorno panna = testo scuro. */
+#content .planner-shell .planner-main,
+#content .planner-shell .planner-panel {
+  color:#fffaf2 !important;
+}
+#content .planner-shell .planner-main .planner-top h2,
+#content .planner-shell .planner-main .planner-top p,
+#content .planner-shell .planner-main .planner-legend,
+#content .planner-shell .planner-main .planner-legend span,
+#content .planner-shell .planner-panel h3,
+#content .planner-shell .planner-panel .planner-date-title,
+#content .planner-shell .planner-panel .planner-empty,
+#content .planner-shell .planner-panel .planner-empty *,
+#content .planner-shell .planner-panel .planner-total span,
+#content .planner-shell .planner-panel .planner-upcoming,
+#content .planner-shell .planner-panel .planner-upcoming *,
+#content .planner-shell .planner-footnote {
+  color:#fffaf2 !important;
+  -webkit-text-fill-color:#fffaf2 !important;
+  opacity:1 !important;
+}
+#content .planner-shell .planner-main .eyebrow,
+#content .planner-shell .planner-panel .eyebrow {
+  color:#e4c49b !important;
+  -webkit-text-fill-color:#e4c49b !important;
+}
+#content .planner-shell .planner-main .planner-day,
+#content .planner-shell .planner-main .planner-day * {
+  color:#38291f !important;
+  -webkit-text-fill-color:#38291f !important;
+}
+#content .planner-shell .planner-main .planner-nav button,
+#content .planner-shell .planner-main .view-switch button,
+#content .planner-shell .planner-main .agenda-filter {
+  color:#493326 !important;
+  -webkit-text-fill-color:#493326 !important;
+}
+#content .planner-shell .planner-panel button.primary,
+#content .planner-shell .planner-main button.primary {
+  color:#211912 !important;
+  -webkit-text-fill-color:#211912 !important;
+}
+#content .planner-shell .planner-panel .planner-total b {
+  color:#e4c49b !important;
+  -webkit-text-fill-color:#e4c49b !important;
+}
+</style>
+
 </body></html>
