@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AUREN Management · Inbox AI Living</title>
+<style>
+:root{color-scheme:dark;--bg:#171512;--panel:#28221c;--panel2:#33291f;--cream:#f3eadf;--muted:#b7a58f;--bronze:#bd966b;--line:#514130}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:14px/1.5 Inter,system-ui,sans-serif}.wrap{max-width:1180px;margin:auto;padding:28px 22px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font:26px Georgia,serif;letter-spacing:4px}.brand small{display:block;font:10px system-ui;letter-spacing:2px;color:var(--muted)}button,input,select{font:inherit}.btn{border:1px solid var(--line);background:#382d22;color:var(--cream);padding:10px 14px;border-radius:8px;cursor:pointer}.primary{background:var(--bronze);color:#211a14;border-color:var(--bronze);font-weight:700}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px;margin-top:18px}.grid{display:grid;grid-template-columns:340px 1fr;gap:18px}.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#1e1a16;color:var(--cream);margin:5px 0 12px}.muted{color:var(--muted)}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--bronze);font-weight:700}.list{display:grid;gap:8px}.item{padding:13px;border:1px solid var(--line);border-radius:9px;background:#211c17;text-align:left;color:var(--cream);cursor:pointer}.item.active{border-color:var(--bronze);background:var(--panel2)}.item b{display:block}.item small{color:var(--muted)}.messages{display:grid;gap:10px;max-height:58vh;overflow:auto}.msg{padding:12px 14px;border-radius:10px;background:#211c17;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.msg.visitor{border-left:3px solid var(--bronze)}.msg.assistant{border-left:3px solid #82705c}.hidden{display:none!important}.status{padding:10px 12px;border-radius:8px;background:#352b20;color:#e6c9a5;margin-top:10px}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#211c17;border:1px solid var(--line);border-radius:8px;padding:10px 13px}.stat b{font:22px Georgia}.actions{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:800px){.grid{grid-template-columns:1fr}.messages{max-height:none}.top{align-items:flex-start;flex-direction:column}}
+</style></head><body><main class="wrap">
+<header class="top"><div class="brand">AUREN<small>MANAGEMENT · LIVING AI INBOX</small></div><div class="actions"><a class="btn" href="index.html" style="text-decoration:none">← Torna al gestionale</a><button class="btn" id="logout" hidden>Esci</button></div></header>
+<section id="auth" class="panel" style="max-width:520px;margin:34px auto"><div class="eyebrow">ACCESSO RISERVATO</div><h1 style="font:30px Georgia;margin:8px 0">Accedi al tuo workspace</h1><p class="muted">Le conversazioni sono visibili soltanto ai membri dell’organizzazione autorizzata.</p><div id="authForms"><label>Email</label><input class="field" id="email" type="email" autocomplete="email" placeholder="nome@agenzia.it"><label>Password</label><input class="field" id="password" type="password" autocomplete="current-password" placeholder="Almeno 8 caratteri"><div class="actions"><button class="btn primary" id="signin">Accedi</button><button class="btn" id="signup">Crea account</button></div></div><div id="orgForm" class="hidden"><hr style="border-color:var(--line);margin:20px 0"><h3>Configura il workspace</h3><p class="muted">Il primo account crea l’organizzazione e diventa proprietario.</p><label>Nome agenzia / attività</label><input class="field" id="orgName" placeholder="Es. AUREN Immobiliare"><label>Tipo account</label><select class="field" id="orgType"><option value="agency">Agenzia immobiliare</option><option value="independent_agent">Agente indipendente</option><option value="private_owner">Proprietario privato</option><option value="enterprise">Impresa</option></select><button class="btn primary" id="createOrg">Crea workspace</button></div><div id="authStatus" class="status hidden" role="status"></div></section>
+<section id="app" class="hidden"><div class="panel"><div class="eyebrow">AUREN LIVING → MANAGEMENT</div><h1 style="font:32px Georgia;margin:7px 0">Richieste AI da Living</h1><p class="muted">Inbox collegata al database Management. Aggiornamento automatico delle nuove conversazioni.</p><div class="stats"><div class="stat"><div class="muted">CONVERSAZIONI</div><b id="count">0</b></div><div class="stat"><div class="muted">DA GESTIRE</div><b id="pending">0</b></div><div class="stat"><div class="muted">WORKSPACE</div><b id="orgLabel" style="font:16px Georgia">—</b></div></div></div>
+<div class="grid"><aside class="panel"><div class="row"><h3 style="font:20px Georgia">Inbox</h3><button class="btn" id="refresh">Aggiorna</button></div><input class="field" id="filter" placeholder="Cerca conversazioni…"><div class="list" id="conversationList"><p class="muted">Caricamento…</p></div></aside><section class="panel"><div id="detailEmpty" class="muted empty">Seleziona una conversazione per vedere i messaggi e i dati raccolti.</div><div id="detail" class="hidden"><div class="row"><div><div class="eyebrow" id="sourceLabel">CONVERSAZIONE</div><h2 id="detailTitle" style="font:25px Georgia;margin:5px 0">—</h2><p class="muted" id="detailMeta"></p></div><span class="status" id="detailStatus"></span></div><div class="panel" style="margin:16px 0"><div class="eyebrow">RIEPILOGO E QUALIFICAZIONE</div><p id="summary" class="muted">Nessun riepilogo disponibile.</p><pre id="profile" style="white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 system-ui;color:var(--cream)"></pre><p id="propertyLink" class="muted"></p></div><div class="eyebrow" style="margin:18px 0 10px">MESSAGGI</div><div class="messages" id="messages"></div></div></section></div></section>
+</main><script>
+(async()=>{
+const $=id=>document.getElementById(id);
+const URL='https://kcmicpcfrvpbrvkfuktp.supabase.co';
+const KEY='sb_publishable_JmBn372b3baxPOGlbeMx9A_QR6vBm51';
+const STORE='auren_management_auth_v1';
+let session=null,org=null,conversations=[],selected=null,poll=null,busy=false;
+const status=m=>{$('authStatus').textContent=m;$('authStatus').classList.remove('hidden')};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setBusy(v){busy=v;['signin','signup','createOrg','refresh'].forEach(id=>{if($(id))$(id).disabled=v})}
+async function request(path,{method='GET',body,token=session?.access_token,auth=true,headers={}}={}){
+ const h={apikey:KEY,'Content-Type':'application/json',...headers};
+ if(auth&&token)h.Authorization='Bearer '+token; else if(auth)h.Authorization='Bearer '+KEY;
+ let res;
+ try{res=await fetch(URL+path,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body)});}catch(e){throw new Error('Richiesta di rete bloccata prima di raggiungere Supabase. Possibili cause: pagina aperta come file locale, dominio non pubblicato in HTTPS, DNS o blocco di rete. Dettaglio tecnico: '+(e.message||e));}
+ const raw=await res.text();let data=null;try{data=raw?JSON.parse(raw):null}catch{data={message:raw}}
+ if(!res.ok){const msg=data?.msg||data?.message||data?.error_description||data?.error||('HTTP '+res.status);throw new Error(msg+' (codice '+res.status+')');}
+ return data;
+}
+async function safe(fn,label){if(busy)return;setBusy(true);try{$('authStatus').classList.add('hidden');await fn()}catch(e){status(label+': '+(e?.message||String(e)))}finally{setBusy(false)}}
+function saveSession(s){session=s;if(s)localStorage.setItem(STORE,JSON.stringify(s));else localStorage.removeItem(STORE)}
+function authView(){ $('auth').classList.remove('hidden');$('app').classList.add('hidden');$('logout').hidden=true;$('authForms').classList.remove('hidden');$('orgForm').classList.add('hidden'); }
+async function signUp(){
+ const email=$('email').value.trim(),password=$('password').value;
+ if(!email||!password)throw new Error('Inserisci email e password.');
+ if(password.length<8)throw new Error('La password deve contenere almeno 8 caratteri.');
+ const safeOrigin=(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')?location.origin+location.pathname:null;
+ const signupPath='/auth/v1/signup'+(safeOrigin?'?redirect_to='+encodeURIComponent(safeOrigin):'');
+ const data=await request(signupPath,{method:'POST',auth:false,body:{email,password,data:{product:'auren-management'}}});
+ if(data?.access_token){saveSession(data);await sessionChanged();return;}
+ status('Registrazione inviata. Supabase richiede la conferma dell’indirizzo email: controlla la posta e poi torna qui per accedere. Se non arriva alcuna email, il servizio email di autenticazione del progetto deve essere configurato.');
+}
+async function signIn(){
+ const email=$('email').value.trim(),password=$('password').value;
+ if(!email||!password)throw new Error('Inserisci email e password.');
+ const data=await request('/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email,password}});
+ if(!data?.access_token)throw new Error('Supabase non ha restituito una sessione valida.');
+ saveSession(data);await sessionChanged();
+}
+async function createOrg(){
+ const name=$('orgName').value.trim();if(!name)throw new Error('Inserisci il nome dell’agenzia o dell’attività.');
+ await request('/rest/v1/rpc/bootstrap_organization',{method:'POST',body:{p_name:name,p_type:$('orgType').value}});
+ await sessionChanged();
+}
+async function sessionChanged(){
+ if(!session?.access_token){authView();return;}
+ try{await request('/auth/v1/user',{token:session.access_token});}catch(e){saveSession(null);authView();throw new Error('Sessione scaduta o non valida. Accedi nuovamente. '+e.message)}
+ $('logout').hidden=false;
+ const members=await request('/rest/v1/organization_members?select=organization_id,role&limit=1');
+ if(!members?.length){$('auth').classList.remove('hidden');$('app').classList.add('hidden');$('authForms').classList.add('hidden');$('orgForm').classList.remove('hidden');return;}
+ const m=members[0];const rows=await request('/rest/v1/organizations?select=id,name,organization_type&id=eq.'+encodeURIComponent(m.organization_id)+'&limit=1');
+ if(!rows?.length)throw new Error('Workspace non trovato o non accessibile per questo account.');
+ org={organization_id:m.organization_id,role:m.role,organization:rows[0]};
+ $('auth').classList.add('hidden');$('app').classList.remove('hidden');$('orgLabel').textContent=rows[0].name||'Workspace';
+ await load();startPolling();
+}
+async function load(){
+ if(!org)return;
+ const cols='id,channel,source_label,source_url,status,qualification_status,visitor_locale,summary,qualification_profile,readiness_score,readiness_reasons,created_at,property_id,request_id,contact_id,transcript';
+ conversations=await request('/rest/v1/ai_conversations?select='+cols+'&organization_id=eq.'+encodeURIComponent(org.organization_id)+'&order=created_at.desc&limit=100');
+ $('count').textContent=conversations.length;$('pending').textContent=conversations.filter(x=>!['closed','completed'].includes(x.status)).length;renderList();
+ if(selected&&conversations.some(x=>x.id===selected))await show(selected);
+}
+function renderList(){const q=$('filter').value.toLowerCase();const rows=conversations.filter(x=>(x.source_label||'').toLowerCase().includes(q)||(x.summary||'').toLowerCase().includes(q)||(x.status||'').toLowerCase().includes(q));$('conversationList').innerHTML=rows.length?rows.map(x=>`<button class="item ${selected===x.id?'active':''}" data-id="${esc(x.id)}"><b>${esc(x.source_label||'Richiesta da AUREN Living')}</b><small>${new Date(x.created_at).toLocaleString('it-IT')} · ${esc(x.status||'nuova')}</small><div class="muted">${esc((x.summary||x.transcript||'Nessun riepilogo').slice(0,110))}</div></button>`).join(''):'<p class="muted">Nessuna conversazione presente.</p>';document.querySelectorAll('.item[data-id]').forEach(b=>b.addEventListener('click',()=>safe(()=>show(b.dataset.id),'Errore apertura conversazione')))}
+async function show(id){selected=id;const x=conversations.find(y=>y.id===id);if(!x)return;renderList();$('detailEmpty').classList.add('hidden');$('detail').classList.remove('hidden');$('sourceLabel').textContent=x.channel||'CONVERSAZIONE';$('detailTitle').textContent=x.source_label||'Richiesta da Living';$('detailMeta').textContent=new Date(x.created_at).toLocaleString('it-IT')+' · '+(x.visitor_locale||'it')+' · '+(x.readiness_score==null?'Qualificazione in corso':`Readiness ${x.readiness_score}/100`);$('detailStatus').textContent=x.status||'nuova';$('summary').textContent=x.summary||x.transcript||'Non è ancora disponibile un riepilogo AI.';$('profile').textContent=x.qualification_profile?JSON.stringify(x.qualification_profile,null,2):'';$('propertyLink').textContent=x.property_id?'Immobile collegato: '+x.property_id:'Nessun immobile collegato';const data=await request('/rest/v1/ai_messages?select=role,content,created_at&organization_id=eq.'+encodeURIComponent(org.organization_id)+'&conversation_id=eq.'+encodeURIComponent(id)+'&order=created_at.asc');$('messages').innerHTML=(data||[]).map(m=>`<div class="msg ${m.role==='visitor'?'visitor':'assistant'}"><b>${esc(m.role)}</b><small class="muted"> · ${new Date(m.created_at).toLocaleString('it-IT')}</small><div>${esc(m.content)}</div></div>`).join('')||'<p class="muted">Nessun messaggio registrato.</p>'}
+function startPolling(){if(poll)clearInterval(poll);poll=setInterval(()=>{if(!busy&&org)load().catch(e=>status('Aggiornamento inbox non riuscito: '+e.message))},30000)}
+$('signin').addEventListener('click',()=>safe(signIn,'Accesso non riuscito'));
+$('signup').addEventListener('click',()=>safe(signUp,'Registrazione non riuscita'));
+$('createOrg').addEventListener('click',()=>safe(createOrg,'Creazione workspace non riuscita'));
+$('logout').addEventListener('click',()=>safe(async()=>{if(poll)clearInterval(poll);await request('/auth/v1/logout',{method:'POST'}).catch(()=>{});saveSession(null);authView()},'Uscita non riuscita'));
+$('refresh').addEventListener('click',()=>safe(load,'Aggiornamento inbox non riuscito'));
+$('filter').addEventListener('input',renderList);
+try{const old=localStorage.getItem(STORE);if(old)session=JSON.parse(old);await sessionChanged()}catch(e){status('Caricamento non riuscito: '+(e?.message||String(e)))}
+})();
+</script></body></html>
